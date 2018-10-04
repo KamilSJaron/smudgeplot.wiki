@@ -1,6 +1,6 @@
 #  Smudgeplot of strawberries
 
-Let's get the data from [the NCBI strawberry project PRJDB3320](https://www.ncbi.nlm.nih.gov//bioproject/PRJDB3320). To complete this tutorial you will need about 300GB of disk space and about 200GB of RAM memory and 8 cores. Yes, it's a lot, don't try it on your laptop, you should discuss this with your local cluster guru.
+Let's get the data from [the NCBI strawberry project PRJDB3320](https://www.ncbi.nlm.nih.gov//bioproject/PRJDB3320) published originally in [Hirakawa et al. 2014](https://www.ncbi.nlm.nih.gov/pubmed/24282021). To complete this tutorial you will need about 300GB of disk space and about 200GB of RAM memory and 8 cores. Yes, it's a lot, don't try it on your laptop, you should discuss this with your local cluster guru.
 
 ## Diploid strawberry
 
@@ -56,11 +56,23 @@ We need to feed the coverage file to the R script that will plot the smudgeplot 
 smudgeplot.R -i kmer_pairs_coverages_2.tsv -o f_iinumae -t "Fragaria iinumae"
 ```
 
-And that's it. Now a smugleplot are plotted on both the linear (`f_iinumae_smudgeplot.png`) and the log scale (`f_iinumae_smudgeplot_log10.png`). All the information is embedded in the figures, but it's also saved in `f_iinumae_summary_table.tsv` file. And this is how it should look:
+And that's it. Now a smugleplot are plotted on both the linear (`f_iinumae_smudgeplot.png`) and the log scale (`f_iinumae_smudgeplot_log10.png`). All the information is embedded in the figures, but it's also saved in `f_iinumae_summary_table.tsv` file. Sometimes it's easier to look at the logscale smudges sometimes non-tranformed. This time log transformation made a clear picture
 
-TODO: add smudgeplot
+![](https://user-images.githubusercontent.com/8181573/46482874-bf4a4d00-c7f6-11e8-920d-7aae44a8db18.png)
 
-We see that the this _Fragaria_ species is indeed diploid. We also have a very precise estimate of haploid genome coverage (XXX).
+Oh heck, this _Fragaria_ species seems to be tetraploid OR a species with a lot of closely related paralogs (approximately twice more than heterozygous loci). The reason is that we searched for loci that are exactly one SNP from each other, if there are two homozygous loci that are exactly one nucleotide different, I will pick them up as AABB. If the smudge would be strong around AAAB, the evidence for tetraploidy would be stronger since such paralog structure would be more than peculiar. Alright, is this a tetraploid??
+
+All the literature I found were talking about this species as the basal branching _Fragaria_ lineage that is diploid. However in [Potter et al. 2000](https://www.jstor.org/stable/2666646?seq=1#metadata_info_tab_contents) they found an octoploid strawberry plant that was determined as _Fragaria iinumae_ and reclassified subsequently. Maybe this individual that was sequenced is also a hybrid, but more likely it's just the duplication story and false inference from the side of smudgeplot?! Just to make sure that I have not done something stupid I run also GenomeScope (a step I have omitted at the beginning).
+
+```
+TODO add the command (this version of Genomescope is not public yet)
+```
+
+![](https://user-images.githubusercontent.com/8181573/46483010-ff113480-c7f6-11e8-9455-8f6a720ff72d.png)
+
+Alright, the haploid genome size estimate is ~200M assuming diploidy, suggesting that it's indeed not tetraploid. Furthermore The heterozygosity is really low (0.17%) which explains why duplication signal is so strong. We also see that the duplication bump (the third peak in the histogram) is indeed quite high. I am very intrigued that so many of the duplications are so recent that it made the smudgeplot so confusing.
+
+I must admit, this was not the best example. I did not know how it's going to end up when I started.
 
 ```
 cd ..
@@ -68,7 +80,7 @@ cd ..
 
 ## Polyploid strawberry
 
-Alright, I do admit that prediction of a diploid genome to be diploid is not the most impressive software demonstration. Let's see if we will be able to predict the genome ploidy of the cultivar hybrid species _F. ananassa_
+Let's see if we will be able to predict the genome ploidy of the cultivar hybrid species _F. ananassa_.
 
 ### 1. Get data
 
@@ -91,13 +103,19 @@ kmc -k21 -m64 -ci1 -cs10000 @FILES kmer_counts tmp
 kmc_tools transform kmer_counts histogram kmer_k21.hist
 ```
 
-I would like to see the kmer spectra first before deciding about L and U.
+I would like to see the kmer spectra first before deciding about L and U. It also help not to fall into the same trap as with the _F. iinumae_ smudgeplot.
 
 ```bash
-Rscript genomescope.R kmer_k21.hist 21 101 strawberry_genomescope 10000
+Rscript genomescope.R kmer_k21.hist 21 101 strawberry_genomescope 10000 #TODO update once new version of genomescope will be out
 ```
 
-TODO add histograms from GenomeScope
+The histogram:
+
+![](https://user-images.githubusercontent.com/8181573/46479677-e3eef680-c7ef-11e8-8353-28ead5693ab1.png)
+
+The log-log histogram of the same data
+
+![](https://user-images.githubusercontent.com/8181573/46479640-cfaaf980-c7ef-11e8-87bf-e205318cd904.png)
 
 It seems that the haploid genome coverage is ~60x (visible on the non-tranformed histogram), then we also see on the log-log histogram that the last big bump is somewhere bellow 1000x. We can either decide just form the histograms (L=30 and U=2000 would be reasonable choice to me) or we can run script `kmer_cov_cutoff.R` to estimate it from the histogram using a simple algorithm for detection of local minima. The script return L=26 and U=600. These are perhaps also alright values, but just to be sure that we capture also duploications in the polyploid genome we choose U twice higher. While dumping kmers we can directly pipe them to the scripts for the computation of the kmer pairs. Note that this process might require up to 200GB of RAM, there are many more kmers than in the previous species.
 
@@ -106,6 +124,7 @@ L=$(kmer_cov_cutoff.R kmer_k21.hist L) # 26
 U=1200
 kmc_dump -ci$L -cx$U kmer_counts /dev/stdout | hetkmers.py -k 21 -t 8 -o kmer_pairs
 ```
+
 ### 3. Generate smudgeplot
 
 Finally we run smudgeplot, we disable quantile filtering because we expect a lot of smudges at high coverages as well (flag `--no_quantile_filt`).
@@ -114,12 +133,15 @@ Finally we run smudgeplot, we disable quantile filtering because we expect a lot
 smudgeplot.R -i kmer_pairs_coverages_2.tsv -o f_ananassa -t "Fragaria x ananassa" --no_quantile_filt
 ```
 
-TODO: add smudgeplot
+Last time I have shown log transformed smudges, this time I plot the data on a linear scale because smudges are too much overlapping and due to log scale one could not see so clearly the edges of smudges. It also seems that there is one label misplaced on the figure. Sorry for that, I will try to fix it.
 
-Wow, it looks like we are dealing with an octaploid. It also seems that the genome structure is AAAABBCC, where A and B are more closely related than C (because the smudge AAAAAABB is the brightest). We could play with this forever...
+![](https://user-images.githubusercontent.com/8181573/46482986-f0c31880-c7f6-11e8-97f8-535059baa84b.png)
+
+Wow, finally something interesting. It looks like we are dealing with an octaploid and the evidence seems robust since it comes mostly from AAAAAABB loci (the legend is not showing smudges with more than 6 letters, to see the smudges check out the `summary_table.tsv` file). It also seems that the genome structure is AAAABBCC, where A and B are more closely related than C (because the smudge AAAAAABB is the brightest). I could do this whole day long...
 
 ## What more?
 
-Wanna try it without my help? You can do another strawberry species like diploid _Fragaria nipponica_ with accesion DRR013885. Tweet about it (#smudgeplot), let us know how it went.
+Wanna try something without my help? You can do another strawberry species like diploid _Fragaria nipponica_ with accesion DRR013885. Tweet about it (#smudgeplot), let us know how it went.
 
+Or even better, you can try one of [the species we discussed](https://github.com/tbenavi1/smudgeplot/issues/17) that could be interesting and make such tutorial out of it, we will be happy to add it to the wiki.
 
