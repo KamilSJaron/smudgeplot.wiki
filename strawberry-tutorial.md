@@ -24,7 +24,7 @@ Now we would like to build a database of all 21-mers using kmc
 
 ```bash
 mkdir tmp # create a directory for temporary files
-echo DRR013884_1.fastq.gz DRR013884_2.fastq.gz > FILES # create a file with both the raw read files
+ls DRR013884_1.fastq.gz DRR013884_2.fastq.gz > FILES # create a file with both the raw read files
 kmc -k21 -m64 -ci1 -cs10000 @FILES kmer_counts tmp # run kmc
 ```
 
@@ -37,20 +37,20 @@ kmc_dump -ci100 -cx3000 kmer_counts kmer_k21.dump
 The file `kmer_k21.dump` is a plain text file. You can check how it looks like and count how many kmers we have actually extracted
 
 ```bash
-head kmers_k21.dump # just to see how the file looks like
-wc -l kmer_k21.dump
+head kmer_k21.dump # just to see how the file looks like
+wc -l kmer_k21.dump # count number of 
 ```
-there are XXX kmers, we can expect XXX memory and approx XXX of hours of computation to get all the kmer pairs.
+there are ~170M kmers, we can approximate the RAM memory requirement by multiplying the number by 350, so approx 60GB. We can expect the kmer pairs to be extracted in ~two of hours of computation.
 
 ```
 hetkmers.py -k 21 -t 8 -o kmer_pairs < kmer_k21.dump
 ```
 
-now we got a file `kmer_pairs_coverages_2.tsv` that contains kmer coverages. 
+now we got a file `kmer_pairs_coverages_2.tsv` that contains kmer pair coverages. 
 
 ### 3. Generate a smudgeplot
 
-We need to feed the coverage file to the R script that will plot the smudgeplot and estimate ploidy, specify
+We need to feed the coverage file to the R script that will plot the smudgeplot and estimate ploidy, specify input file (`-i`), output name (`-o`) and a title for the plot so you will know what are you looking at (argument `-t`).
 
 ```
 smudgeplot.R -i kmer_pairs_coverages_2.tsv -o f_iinumae -t "Fragaria iinumae"
@@ -58,15 +58,13 @@ smudgeplot.R -i kmer_pairs_coverages_2.tsv -o f_iinumae -t "Fragaria iinumae"
 
 And that's it. Now a smugleplot are plotted on both the linear (`f_iinumae_smudgeplot.png`) and the log scale (`f_iinumae_smudgeplot_log10.png`). All the information is embedded in the figures, but it's also saved in `f_iinumae_summary_table.tsv` file. And this is how it should look:
 
-(TODO add smudgeplot)
+TODO: add smudgeplot
 
 We see that the this _Fragaria_ species is indeed diploid. We also have a very precise estimate of haploid genome coverage (XXX).
 
 ```
 cd ..
 ```
-
-(test run is running now)
 
 ## Polyploid strawberry
 
@@ -83,4 +81,45 @@ for lib in DRR013873 DRR013874 DRR013875 DRR013877; do
     wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/$libdir/$lib/"$lib"_{1,2}.fastq.gz
 done
 ```
+### 2. Calculate kmer pairs
+
+Let's count kmers using kmc. This time we are not that sure what we are dealing with, so we want to extract a histogram of kmers as well to determine L and U:
+
+```bash
+ls *.fastq.gz > FILES
+kmc -k21 -m64 -ci1 -cs10000 @FILES kmer_counts tmp
+kmc_tools transform kmer_counts histogram kmer_k21.hist
+```
+
+I would like to see the kmer spectra first before deciding about L and U.
+
+```bash
+Rscript genomescope.R kmer_k21.hist 21 101 strawberry_genomescope 10000
+```
+
+TODO add histograms from GenomeScope
+
+It seems that the haploid genome coverage is ~60x (visible on the non-tranformed histogram), then we also see on the log-log histogram that the last big bump is somewhere bellow 1000x. We can either decide just form the histograms (L=30 and U=2000 would be reasonable choice to me) or we can run script `kmer_cov_cutoff.R` to estimate it from the histogram using a simple algorithm for detection of local minima. The script return L=26 and U=600. These are perhaps also alright values, but just to be sure that we capture also duploications in the polyploid genome we choose U twice higher. While dumping kmers we can directly pipe them to the scripts for the computation of the kmer pairs. Note that this process might require up to 200GB of RAM, there are many more kmers than in the previous species.
+
+```bash
+L=$(kmer_cov_cutoff.R kmer_k21.hist L) # 26
+U=1200
+kmc_dump -ci$L -cx$U kmer_counts /dev/stdout | hetkmers.py -k 21 -t 8 -o kmer_pairs
+```
+### 3. Generate smudgeplot
+
+Finally we run smudgeplot, we disable quantile filtering because we expect a lot of smudges at high coverages as well (flag `--no_quantile_filt`).
+
+```bash
+smudgeplot.R -i kmer_pairs_coverages_2.tsv -o f_ananassa -t "Fragaria x ananassa" --no_quantile_filt
+```
+
+TODO: add smudgeplot
+
+Wow, it looks like we are dealing with an octaploid. It also seems that the genome structure is AAAABBCC, where A and B are more closely related than C (because the smudge AAAAAABB is the brightest). We could play with this forever...
+
+## What more?
+
+Wanna try it without my help? You can do another strawberry species like diploid _Fragaria nipponica_ with accesion DRR013885. Tweet about it (#smudgeplot), let us know how it went.
+
 
