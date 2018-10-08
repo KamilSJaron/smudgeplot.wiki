@@ -50,10 +50,10 @@ now we got a file `kmer_pairs_coverages_2.tsv` that contains kmer pair coverages
 
 ### 3. Generate a smudgeplot
 
-We need to feed the coverage file to the R script that will plot the smudgeplot and estimate ploidy, specify input file (`-i`), output name (`-o`) and a title for the plot so you will know what are you looking at (argument `-t`).
+We need to feed the coverage file to the R script that will plot the smudgeplot and estimate ploidy, specify input file (`-i`), output name (`-o`) and a title for the plot so you will know what are you looking at (argument `-t`). We also filter out one percent of kmers with the highest coverage (the quantile filter) since it makes a nicer zoom to relevant area of the figure
 
 ```
-smudgeplot.R -i kmer_pairs_coverages_2.tsv -o f_iinumae -t "Fragaria iinumae"
+smudgeplot.R -i kmer_pairs_coverages_2.tsv -o f_iinumae -t "Fragaria iinumae" -q 0.99
 ```
 
 And that's it. Now a smugleplot are plotted on both the linear (`f_iinumae_smudgeplot.png`) and the log scale (`f_iinumae_smudgeplot_log10.png`). All the information is embedded in the figures, but it's also saved in `f_iinumae_summary_table.tsv` file. Sometimes it's easier to look at the logscale smudges sometimes non-tranformed. This time log transformation made a clear picture
@@ -127,10 +127,10 @@ kmc_dump -ci$L -cx$U kmer_counts /dev/stdout | hetkmers.py -k 21 -t 8 -o kmer_pa
 
 ### 3. Generate smudgeplot
 
-Finally we run smudgeplot, we disable quantile filtering because we expect a lot of smudges at high coverages as well (flag `--no_quantile_filt`).
+Finally we run smudgeplot
 
 ```bash
-smudgeplot.R -i kmer_pairs_coverages_2.tsv -o f_ananassa -t "Fragaria x ananassa" --no_quantile_filt
+smudgeplot.R -i kmer_pairs_coverages_2.tsv -o f_ananassa -t "Fragaria x ananassa"
 ```
 
 Last time I have shown log transformed smudges, this time I plot the data on a linear scale because smudges are too much overlapping and due to log scale one could not see so clearly the edges of smudges. It also seems that there is one label misplaced on the figure. Sorry for that, I will try to fix it.
