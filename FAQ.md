@@ -46,3 +46,8 @@ The reason is that mate pair library is constructed using circularization of fra
 This process is way more complicated than simple pair-end sequencing and results in lot of adapters sequenced. For the same reason mate-pairs are rarely used for genome assembly (they are rather used for scaffolding).
 
 However, we have never tried it with mate pairs. Maybe my worry is not in place and maybe it will work just find. If you try, definitely let me know :-).
+
+##### 7. Are PCR libraries or WGA fine for smudgeplot?
+
+That might be a problem if the genome coverage is not crazy high. PCR and whole genome amplification especially (WGA) increase variance in coverage. For example, if my genome is sequenced on 30x using PCR free libraries, majority of positions in the genome will be sequenced let's say 20 - 40x and practically all of them will be between 10 - 50x. However the same coverage with PCR will lead to certain positions with coverage 200x and others not sequenced at all. It practically means that the smudges no the smudgeplot will be way more smudgy (blurry/blended/?) and that needs to me compensated with a lot of coverage. We have successfully made a reasonable smudgeplot of a sample with WGA and ~100x, trying with less is playing with fire.
+
