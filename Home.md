@@ -1,8 +1,12 @@
-Welcome to the smudgeplot wiki!
+Welcome to the smudgeplot wiki! The basic [[idea]] is to 
+
+## Installation
+
+Check [[installation]] wiki page.
 
 ## Documentation
 
-The program has a single access point - a script called `smudgeplot`. Currently there are 4 different tasks you can call using the program:
+The program has a single access point - a script called `smudgeplot`. Currently there are four different tasks you can perform using the program:
 
 - [[cutoff]]: Calculate meaningful values for lower/upper kmer histogram cutoff.
 - [[hetkmers]]: Calculate unique kmer pairs from a Jellyfish or KMC dump file.
