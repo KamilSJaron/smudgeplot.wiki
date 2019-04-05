@@ -1,16 +1,13 @@
-
 ##### 1. What are heterozygous kmers? Are these kmer pairs with a close but not perfect sequence match?
 
 
-Yes. Right now heterozygous kmers are thost that:
-- are exactly one SNP from each other ( for instance ATGTCA ATGTTA)
-- form a unique pair (i.e. there are no other kmers one SNP away from them. for instance ATGTCA ATGTTA ATGTTT would be discarded - they three not two)
+Yes. Right now heterozygous kmers are those that:
+- are exactly one SNP from each other in the middle nucleotide ( for instance ATGATCA ATGCTCA)
+- form a unique pair (i.e. there are no other kmers one SNP away from them. for instance ATGATCA ATGCTCA ATGGTCA would be discarded - they three not two)
 
 Like this we heavily subsample the genome, but so far this was very sufficient to sample enough heterozygous kmers to see the genome structure.
 
-
 ##### 2. Are you equating kmer with haplotype? If not, how do you infer haplotypes?
-
 
 I assume that at least some of the kmers will be heterozygous - i.e. one of the kmer is from one haplotype and the other kmers is the other. If the ploidy is higher, like triploid, we expect to find locations that have the same kmers in two of the haplotypes one one SNP difference in the third haplotype. If the genome is tetraploid we will detect some pairs where two haplotypes are similar and two haplotypes are too diverged (looking like AB), some cases where one haplytype will be diverged but the three other will be "triploid like" and therefore it will look like AAB and finally majority of heterozygosity will be carried by either AABB or AAAB structures which will also tell us whether the genome structure is AA'BB' or AA'A''B (i.e. what is the branching of haplotypes)
 
@@ -38,16 +35,7 @@ However, the method should be robust to:
 
 And mainly we do NOT use reference genome, de-novo genome assembly, mapping or base quality scores for the inference. Therefore we are free of all the downstream biases that are coming from the steps above.
 
-##### 6. Can I use mate-pairs?
+##### 5. How much coverage do I need?
 
-Theoretically you can. If you have sufficient coverage from pair-end / single end reads (>50x), I would probably try without mate pairs first.
-
-The reason is that mate pair library is constructed using circularization of fragments using linker adapters and subsequent fragmentation and pair-end sequencing.
-This process is way more complicated than simple pair-end sequencing and results in lot of adapters sequenced. For the same reason mate-pairs are rarely used for genome assembly (they are rather used for scaffolding).
-
-However, we have never tried it with mate pairs. Maybe my worry is not in place and maybe it will work just find. If you try, definitely let me know :-).
-
-##### 7. Are PCR libraries or WGA fine for smudgeplot?
-
-That might be a problem if the genome coverage is not crazy high. PCR and whole genome amplification especially (WGA) increase variance in coverage. For example, if my genome is sequenced on 30x using PCR free libraries, majority of positions in the genome will be sequenced let's say 20 - 40x and practically all of them will be between 10 - 50x. However the same coverage with PCR will lead to certain positions with coverage 200x and others not sequenced at all. It practically means that the smudges no the smudgeplot will be way more smudgy (blurry/blended/?) and that needs to me compensated with a lot of coverage. We have successfully made a reasonable smudgeplot of a sample with WGA and ~100x, trying with less is playing with fire.
+More than ~50x, but as much as you can. For details check wikipage [[everything about input data]].
 
