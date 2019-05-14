@@ -8,7 +8,7 @@ git clone https://github.com/tbenavi1/smudgeplot
 cd smudgeplot
 ```
 
-### virtual environment installation
+<!-- ### virtual environment installation
 
 This is the safest option right now, because there is no risk that your local packages will interfere with any functionality in smudgeplot (for instance due to different versions of packages). First, create and activate a virtual environment
 
@@ -31,11 +31,32 @@ python3 setup.py install
 smudgeplot --version
 ```
 
-It should hopefully report you the version of installed smudgeplot (if not something got wrong, you can open [an issue](https://github.com/tbenavi1/smudgeplot/issues) and we will look at it).
+It should hopefully report you the version of installed smudgeplot (if not something got wrong, you can open [an issue](https://github.com/tbenavi1/smudgeplot/issues) and we will look at it). -->
 
 ### global installation
 
-Global installation is almost the same as the installation to virtual environment. You need to install dependencies from pip and then smudgeplot package
+You need to install the `smudgeplot` R package for plotting and make sure that some python dependencies (`numpy` and `scipy`) are present.
+
+```
+Rscript install.R
+pip3 install -r requirements.txt
+```
+
+Then you just need to install following two scripts:
+
+```
+install -C exec/smudgeplot /usr/local/bin
+install -C exec/smudgeplot_plot.R /usr/local/bin
+```
+
+`smudgeplot` is a python script that is the user interface and `smudgeplot_plot.R` is an R script for pltting internally called by `smudgeplot`, but accessible to user if desired. To check if the installation is working run
+
+```
+smudgeplot --version
+```
+
+if you see the version of `smudgeplot` printed, everything should be alright.
+<!-- Global installation is almost the same as the installation to virtual environment. You need to install dependencies from pip and then smudgeplot package
 
 ```
 pip3 install -r requirements.txt
@@ -47,11 +68,32 @@ Just to sure, check that the smudgeplot script works
 
 ```
 smudgeplot --version
-```
+``` -->
 
 ### local/cluster installation
 
-Installation might be bit more sneaky, you can either use virtual environment as described above, or you can install the modules locally by adding `--user` flag
+If the R is correctly configured, you should be able to install the R library directly exactly the same as for the global installation.
+
+```
+Rscript install.R
+```
+
+The python requirements should be installed already, these are very standard libraries that should be available on every cluster. If not, the dependencies can be installed in a [virtual environment](https://docs.python.org/3/tutorial/venv.html).
+
+Finally, you probably won't be allowed to install the script to `/usr/local/bin`, then you can install them somewhere where your console will see it (i.e. on one of the places specified in environmental variable `$PATH`). If you are not sure what I just asked you to do, check [the explanation of veriable PATH on wikipedia](https://en.wikipedia.org/wiki/PATH_(variable)) and [this page](https://stackoverflow.com/questions/14637979/how-to-permanently-set-path-on-linux-unix) that says how to change it or perhaps ask someone around.
+
+```
+install -C exec/smudgeplot /home/my_account/bin
+install -C exec/smudgeplot_plot.R /home/my_account/bin
+```
+
+where `/home/my_account/bin` must be mentioned in `PATH`. Again, you can verify that it works
+
+```
+smudgeplot --version
+```
+
+<!-- Installation might be bit more sneaky, you can either use virtual environment as described above, or you can install the modules locally by adding `--user` flag
 
 ```
 pip3 install -r requirements.txt --user
@@ -64,4 +106,4 @@ it might happen that the `smudgeplot` script will be copied somewhere where your
 Bash looks at all places specifed in environmental variable `PATH`, do check it you can run `echo $PATH`.
 If the path to the local script is not there, you might want to add this path to the variable `PATH` or you might just copy the script to one of the paths that are already mentioned in `PATH` variable.
 
-But to be honest, to me virtual environment is still the preferred and more straightforward solution.
+But to be honest, to me virtual environment is still the preferred and more straightforward solution. -->

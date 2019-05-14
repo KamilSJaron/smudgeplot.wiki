@@ -1,5 +1,8 @@
 #  Smudgeplot of strawberries
 
+Note: This is a tutorial using [smudgeplot v0.2.0](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.2.0), to see this tutorial using [version v0.1.3](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.1.3) look at [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/strawberry-tutorial/d80217c66420ac1ef2b935329725f9e23e6db6de).
+---
+
 Let's get the data from [the NCBI strawberry project PRJDB3320](https://www.ncbi.nlm.nih.gov//bioproject/PRJDB3320) published originally in [Hirakawa et al. 2014](https://www.ncbi.nlm.nih.gov/pubmed/24282021). To complete this tutorial you will need 16 cores, about 200GB of RAM memory, 300GB of disk space and several hours of computations.
 
 ## Diploid strawberry

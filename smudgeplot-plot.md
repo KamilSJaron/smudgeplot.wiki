@@ -1,9 +1,12 @@
 
+The algorithm to generate smudgeplot. This is just a wrapper around `smudgeplot_plot.R`, so if you preferred the `0.1.?` interface, you can directly call `smudgeplot_plot.R` script. To see the help page, run it with `--help` flag.
+
+### Usage
 
 ```
-usage: smudgeplot plot [-h] [-o O] [-q Q] [-L L] [-n N] [-t TITLE] [-nbins NBINS]
-                  [-kmer_file KMER_FILE] [--homozygous]
-                  [infile]
+usage: smudgeplot plot [-h] [-o O] [-q Q] [-L L] [-n N] [-t TITLE]
+                       [-nbins NBINS] [-k K] [--homozygous]
+                       [infile]
 
 Generate 2d histogram for smudgeplot
 
@@ -25,8 +28,8 @@ optional arguments:
                         none).
   -nbins NBINS          The number of nbins used for smudgeplot matrix (nbins
                         x nbins) (default autodetection).
-  -kmer_file KMER_FILE  Name of the input files containing kmer seuqences
-                        (assuming the same order as in the coverage file)
+  -k K                  The length of the kmer.
   --homozygous          Assume no heterozygosity in the genome - plotting a
                         paralog structure; (default False).
 ```
+\
