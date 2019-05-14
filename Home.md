@@ -14,9 +14,9 @@ usage: smudgeplot <task> [options]
 
 Currently there are four different tasks you can perform using the program:
 
-- [[cutoff]]: Calculate meaningful values for lower/upper kmer histogram cutoff.
-- [[hetkmers]]: Calculate unique kmer pairs from a Jellyfish or KMC dump file.
-- [[plot]]: Generate 2d histogram; infere ploidy and plot a smudgeplot.
+- [[cutoff|smudgeplot-cutoff]]: Calculate meaningful values for lower/upper kmer histogram cutoff.
+- [[hetkmers|smudgeplot-hetkmers]]: Calculate unique kmer pairs from a Jellyfish or KMC dump file.
+- [[plot|smudgeplot-plot]]: Generate 2d histogram; infere ploidy and plot a smudgeplot.
 <!-- - [[map]]: Map kmers of individual smudges to a genome. -->
 
 For specific questions you can check [[FAQ]]. If you discover any feature that would have missing, wrong, or even a strange description. [open an issue](https://github.com/tbenavi1/smudgeplot/issues/new/choose) or drop us an email.
