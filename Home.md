@@ -12,7 +12,7 @@ The program has a single access point - a script called `smudgeplot`:
 usage: smudgeplot <task> [options]
 ```
 
-Currently there are four different tasks you can perform using the program:
+Currently there are three different tasks you can perform using the program:
 
 - [[cutoff|smudgeplot-cutoff]]: Calculate meaningful values for lower/upper kmer histogram cutoff.
 - [[hetkmers|smudgeplot-hetkmers]]: Calculate unique kmer pairs from a Jellyfish or KMC dump file.
