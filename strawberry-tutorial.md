@@ -1,7 +1,10 @@
-#  Smudgeplot of strawberries
+---
 
 Note: This is a tutorial using [smudgeplot v0.2.0](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.2.0), to see this tutorial using [version v0.1.3](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.1.3) look at [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/strawberry-tutorial/d80217c66420ac1ef2b935329725f9e23e6db6de).
+
 ---
+
+#  Strawberry Smudgeplot
 
 Let's get the data from [the NCBI strawberry project PRJDB3320](https://www.ncbi.nlm.nih.gov//bioproject/PRJDB3320) published originally in [Hirakawa et al. 2014](https://www.ncbi.nlm.nih.gov/pubmed/24282021). To complete this tutorial you will need 16 cores, about 200GB of RAM memory, 300GB of disk space and several hours of computations.
 
@@ -141,7 +144,9 @@ Last time I have shown log transformed smudges, this time I plot the data on a l
 
 ![](https://user-images.githubusercontent.com/8181573/56972012-8abf2980-6b6a-11e9-9c11-1206aad84ef1.png)
 
-Wow, finally something interesting. It looks like we are dealing with an octaploid and the evidence seems robust since it comes mostly from AAAAAABB loci (the legend is not showing smudges with more than 6 letters, to see the smudges check out the `summary_table.tsv` file). It also seems that the genome structure is AAAABBCC, where A and B are more closely related than C (because the smudge AAAAAABB is the brightest) and because there is quite bright AAAABB smudge suggesting senario where two haplotypes (let's say CC) do have a fixed indel and therefore we detect them as a hexploid loci. Analogically we could interpret the AABB smudge... I could do this whole day long...
+Wow, finally something interesting. It looks like we are dealing with an octaploid and the evidence seems robust since it comes mostly from AAAAAABB loci (the legend is not showing smudges with more than 6 letters, to see the smudges check out the `summary_table.tsv` file). It also seems that the genome structure is AAAABBCC, where A and B are more closely related than C (because the smudge AAAAAABB is the brightest) and because there is quite bright AAAABB smudge suggesting senario where two haplotypes (let's say CC) do have a fixed indel and therefore we detect them as a hexploid loci. Analogically we could interpret the AABB smudge... 
+
+I could discuss this a whole day long, but I guess you got the point, so that's it. You made a really beautiful "smudgeplot alla fragola" and now you are ready for your own data.
 
 ## What more?
 
