@@ -1,6 +1,6 @@
 This is an algorithm that extracts [kmer pairs](https://github.com/KamilSJaron/smudgeplot/wiki/FAQ#1-what-are-heterozygous-kmers-are-these-kmer-pairs-with-a-close-but-not-perfect-sequence-match) from kmer dump. Although the algorithm does not take any parameters, it's important to realize that the output is heavily dependent on choice of L and U when the kmer dump was generated, look at wikipage [[chosing L and U]] for details.
 
-### Usage
+### Usage
 
 ```
 usage: smudgeplot hetkmers [-h] [-o O] [--middle] [infile]
@@ -16,7 +16,7 @@ optional arguments:
   --middle    Get all kmer pairs that are exactly the same but in the middle nt. When this flag is used, the input dump must be alphabetically sorted/ (default: different by SNP at any position).
 ```
 
-### memory requirements
+### Memory requirements
 
 The memory required scale linearly with the number of kmers and it is approximately 15x higher than the size of the dump file (for a 20Gb dump file you will need approx ~250Gb of RAM). Alternatively, you can estimate the RAM requirement by number of dumped kmers. It's approximately 350x higher than number of kmers in the dump file. If your file has too many kmers you can decrease computational requirement by rerunning the kmer spectra with a smaller k (i.e. kmer size) or by more strict filtering of the dumped kmers (higher L and smaller U).
 
