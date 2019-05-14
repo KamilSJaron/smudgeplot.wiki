@@ -1,4 +1,7 @@
+---
+
 Note: This is a manual using [smudgeplot v0.2.0](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.2.0), to see this tutorial using [version v0.1.3](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.1.3) look at [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/manual-of-smudgeplot-with-jellyfish/215e1cf0f6798e9b5e792975426ea1e93ac60d09).
+
 ---
 
 [jellyfish](https://github.com/gmarcais/Jellyfish) is an analogous program to [KMC](https://github.com/refresh-bio/KMC).
