@@ -28,7 +28,7 @@ the reason why `PySAIS` needs to be installed separately is not completely clear
 
 ```
 python3 setup.py install
-smudgeplot --version
+smudgeplot.py --version
 ```
 
 It should hopefully report you the version of installed smudgeplot (if not something got wrong, you can open [an issue](https://github.com/tbenavi1/smudgeplot/issues) and we will look at it). -->
@@ -67,7 +67,7 @@ python3 setup.py install
 Just to sure, check that the smudgeplot script works
 
 ```
-smudgeplot --version
+smudgeplot.py --version
 ``` -->
 
 ### local/cluster installation
@@ -99,7 +99,7 @@ smudgeplot.py --version
 pip3 install -r requirements.txt --user
 pip3 install PySAIS==1.0.4 --user
 python3 setup.py install --user
-smudgeplot --version
+smudgeplot.py --version
 ```
 
 it might happen that the `smudgeplot` script will be copied somewhere where your bash is not looking.

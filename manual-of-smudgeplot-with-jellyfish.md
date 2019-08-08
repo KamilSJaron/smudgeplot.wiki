@@ -4,7 +4,7 @@ This is a manual using [smudgeplot v0.2.1](https://github.com/KamilSJaron/smudge
 
 Previous versions:
  - [version v0.1.3](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.1.3) - [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/manual-of-smudgeplot-with-jellyfish/215e1cf0f6798e9b5e792975426ea1e93ac60d09).
- - [version v0.2.0](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.1.3) - [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/manual-of-smudgeplot-with-jellyfish/10e60814d766067d0defe6b8fdde4b1cce98c209).
+ - [version v0.2.0](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.2.0) - [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/manual-of-smudgeplot-with-jellyfish/10e60814d766067d0defe6b8fdde4b1cce98c209).
 
 ---
 
@@ -21,13 +21,13 @@ jellyfish count -C -m 21 -s 1000000000 -t 8 *.fastq -o kmer_counts.jf
 jellyfish histo kmer_counts.jf > kmer_k21.hist
 ```
 
-2. Extract genomic kmers using reasonable coverage thresholds. You can either inspect the kmer spectra and choose the L (lower) and U (upper) coverage thresholds via visual inspection, or you can estimate them using the script `kmer_cov_cutoff.R <kmer.hist> <L/U>`. Then, extract kmers in the coverage range from `L` to `U` using `Jellyfish dump` and pipe them directly to `smudgeplot hetkmers` to compute the set of kmer pairs.
+2. Extract genomic kmers using reasonable coverage thresholds. You can either inspect the kmer spectra and choose the L (lower) and U (upper) coverage thresholds via visual inspection, or you can estimate them using the script `smudgeplot.py cutoff <kmer.hist> <L/U>`. Then, extract kmers in the coverage range from `L` to `U` using `Jellyfish dump` and pipe them directly to `smudgeplot.py hetkmers` to compute the set of kmer pairs.
 
 ```bash
 L=$(smudgeplot.py cutoff kmer_k21.hist L)
 U=$(smudgeplot.py cutoff kmer_k21.hist U)
 echo $L $U # these need to be sane values like 30 800 or so
-jellyfish dump -c -L $L -U $U kmer_counts.jf | smudgeplot hetkmers -k 21 -o kmer_pairs
+jellyfish dump -c -L $L -U $U kmer_counts.jf | smudgeplot.py hetkmers -k 21 -o kmer_pairs
 # note that if you would like use --middle flag, you would have to sort the jellyfish dump first
 ```
 
