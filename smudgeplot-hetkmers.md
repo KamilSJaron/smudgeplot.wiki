@@ -3,7 +3,7 @@ This is an algorithm that extracts [kmer pairs](https://github.com/KamilSJaron/s
 ### Usage
 
 ```
-usage: smudgeplot hetkmers [-h] [-o O] [--middle] [infile]
+usage: smudgeplot.py hetkmers [-h] [-o O] [--middle] [infile]
 
 Calculate unique kmer pairs from a Jellyfish or KMC dump file.
 

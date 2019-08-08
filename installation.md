@@ -45,14 +45,14 @@ pip3 install -r requirements.txt
 Then you just need to install following two scripts:
 
 ```
-install -C exec/smudgeplot /usr/local/bin
+install -C exec/smudgeplot.py /usr/local/bin
 install -C exec/smudgeplot_plot.R /usr/local/bin
 ```
 
-`smudgeplot` is a python script that is the user interface and `smudgeplot_plot.R` is an R script for pltting internally called by `smudgeplot`, but accessible to user if desired. To check if the installation is working run
+`smudgeplot.py` is a python script that is the user interface and `smudgeplot_plot.R` is an R script for plotting internally called by `smudgeplot.py`, but accessible to user if desired. To check if the installation is working run
 
 ```
-smudgeplot --version
+smudgeplot.py --version
 ```
 
 if you see the version of `smudgeplot` printed, everything should be alright.
@@ -83,14 +83,14 @@ The python requirements should be installed already, these are very standard lib
 Finally, you probably won't be allowed to install the script to `/usr/local/bin`, then you can install them somewhere where your console will see it (i.e. on one of the places specified in environmental variable `$PATH`). If you are not sure what I just asked you to do, check [the explanation of veriable PATH on wikipedia](https://en.wikipedia.org/wiki/PATH_(variable)) and [this page](https://stackoverflow.com/questions/14637979/how-to-permanently-set-path-on-linux-unix) that says how to change it or perhaps ask someone around.
 
 ```
-install -C exec/smudgeplot /home/my_account/bin
+install -C exec/smudgeplot.py /home/my_account/bin
 install -C exec/smudgeplot_plot.R /home/my_account/bin
 ```
 
 where `/home/my_account/bin` must be mentioned in `PATH`. Again, you can verify that it works
 
 ```
-smudgeplot --version
+smudgeplot.py --version
 ```
 
 <!-- Installation might be bit more sneaky, you can either use virtual environment as described above, or you can install the modules locally by adding `--user` flag

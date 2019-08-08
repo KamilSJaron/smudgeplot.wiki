@@ -11,7 +11,7 @@ These are proxies, if you know that your coverage is high, you can chose L highe
 ### Usage
 
 ```
-usage: smudgeplot cutoff [-h] infile boundary
+usage: smudgeplot.py cutoff [-h] infile boundary
 
 Calculate meaningful values for lower/upper kmer histogram cutoff.
 

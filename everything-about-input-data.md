@@ -28,3 +28,8 @@ The reason is that mate pair library is constructed using circularization of fra
 This process is way more complicated than simple pair-end sequencing and results in lot of adapters sequenced. For the same reason mate-pairs are rarely used for genome assembly (they are rather used for scaffolding).
 
 However, we have never tried it with mate pairs. Maybe my worry is not in place and maybe it will work just find. If you try, definitely let me know :-).
+
+### Garbage in, garbage out
+
+I am not trying to be mean. But if your smudgplot looks like a mess, it's very likely that your assembly will also be a mess, because smudgeplot is a direct visualization of your data.
+More the smudges are separated, more chances there are that the assembler will be able to guess how many times the kmer is in the genome.

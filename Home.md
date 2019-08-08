@@ -6,10 +6,10 @@ Check [[installation]] wiki page.
 
 ## Documentation
 
-The program has a single access point - a script called `smudgeplot`:
+The program has a single access point - a script called `smudgeplot.py`:
 
 ```
-usage: smudgeplot <task> [options]
+usage: smudgeplot.py <task> [options]
 ```
 
 Currently there are three different tasks you can perform using the program:
@@ -19,7 +19,7 @@ Currently there are three different tasks you can perform using the program:
 - [[plot|smudgeplot-plot]]: Generate 2d histogram; infere ploidy and plot a smudgeplot.
 <!-- - [[map]]: Map kmers of individual smudges to a genome. -->
 
-For specific questions you can check [[FAQ]]. If you discover any feature that would have missing, wrong, or even a strange description. [open an issue](https://github.com/tbenavi1/smudgeplot/issues/new/choose) or drop us an email.
+For specific questions you can check [[FAQ]]. If you discover any feature that would have missing, wrong, or even a strange description. [open an issue](https://github.com/KamilSJaron/smudgeplot/issues/new/choose) or drop us an email.
 
 ## Running smudgeplot
 

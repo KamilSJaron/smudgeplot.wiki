@@ -4,9 +4,9 @@ The algorithm to generate smudgeplot. This is just a wrapper around `smudgeplot_
 ### Usage
 
 ```
-usage: smudgeplot plot [-h] [-o O] [-q Q] [-L L] [-n N] [-t TITLE]
-                       [-nbins NBINS] [-k K] [--homozygous]
-                       [infile]
+usage: smudgeplot.py plot [-h] [-o O] [-q Q] [-L L] [-n N] [-t TITLE]
+                          [-nbins NBINS] [-k K] [--homozygous]
+                          [infile]
 
 Generate 2d histogram for smudgeplot
 
@@ -32,4 +32,3 @@ optional arguments:
   --homozygous          Assume no heterozygosity in the genome - plotting a
                         paralog structure; (default False).
 ```
-\
