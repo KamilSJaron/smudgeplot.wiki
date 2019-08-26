@@ -1,4 +1,10 @@
-Welcome to the smudgeplot wiki! The basic [[idea]] is to visualize kmer pairs that are really similar, most likely homologous, to understand genome structure.
+Welcome to the smudgeplot wiki! The basic [[idea]] is to visualize kmer pairs that are similar, most likely homologous, to understand the genome structure. The tool intended for genome profiling (assembly-less understanding of genomes from sequencing reads) in combo with [Genomescope](https://github.com/tbenavi1/genomescope). A good introduction to the whole idea of gneome profiling is [the manuscript](https://doi.org/10.1101/747568 ) introducing the two tools.
+
+## Citation
+
+GenomeScope 2.0 and Smudgeplots: Reference-free profiling of polyploid genomes
+Timothy Rhyker Ranallo-Benavidez, Kamil S. Jaron, Michael C. Schatz
+bioRxiv 747568; doi: https://doi.org/10.1101/747568 
 
 ## Installation
 
