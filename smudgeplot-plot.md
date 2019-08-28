@@ -1,7 +1,8 @@
 
 The algorithm to generate smudgeplot. This is just a wrapper around `smudgeplot_plot.R`, so if you preferred the `0.1.?` interface, you can directly call `smudgeplot_plot.R` script. To see the help page, run it with `--help` flag.
 
-### Usage
+### Usage
+
 
 ```
 usage: smudgeplot.py plot [-h] [-o O] [-q Q] [-L L] [-n N] [-t TITLE]
