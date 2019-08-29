@@ -1,12 +1,14 @@
 ## Installation of smudgeplot
 
 Here we will cover how to install smudgeplot.
-The first step is the same regardless of the type of installation you wish to do - download this repository
+The first step is the same regardless of the type of installation you wish to do - download this repository.
 
 ```
 git clone https://github.com/tbenavi1/smudgeplot
 cd smudgeplot
 ```
+
+For the installation you will also need R package `devtools`.
 
 <!-- ### virtual environment installation
 
