@@ -1,7 +1,5 @@
 ---
 
-Note: This is a tutorial using [smudgeplot v0.2.0](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.2.0), to see this tutorial using [version v0.1.3](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.1.3) look at
-
 This is a tutorial using [smudgeplot v0.2.1](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.2.1)
 
 Previous versions:
