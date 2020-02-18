@@ -1,4 +1,4 @@
-Parameters `L` and `U` are determining lower and upper thresholds for coverage of kmers that will be considered as genomic kmers. Some approximate estimates can be make with smudgeplot [[cutoff]] function, but there is nothing wrong in eyeballing it directly from kmer spectra (and very often it does give a better estimate).
+Parameters `L` and `U` are determining lower and upper thresholds for coverage of kmers that will be considered as genomic kmers. Some approximate estimates can be make with smudgeplot [[smudgeplot cutoff]] function, but there is nothing wrong in eyeballing it directly from kmer spectra (and very often it does give a better estimate).
 
 # L
 
