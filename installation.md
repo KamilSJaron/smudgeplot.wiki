@@ -1,7 +1,16 @@
-## Installation of smudgeplot
+## Installation via conda
 
-Here we will cover how to install smudgeplot.
-The first step is the same regardless of the type of installation you wish to do - download this repository.
+The easiest way is certainly using [conda](https://docs.conda.io/en/latest/miniconda.html), where [smudgeplot package](https://bioconda.github.io/recipes/smudgeplot/README.html#package-smudgeplot) is available. If you have `conda` installed, getting smudgeplot is simply
+
+```
+conda install -c bioconda smudgeplot
+```
+
+which installs the package to the currently active conda environment.
+
+## Latest commit installation
+
+If you really feel like you want to have the latest commit, you can directly install smudgeplot from the GitHub repository. The first step is to download this repository.
 
 ```
 git clone https://github.com/tbenavi1/smudgeplot
