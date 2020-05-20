@@ -26,7 +26,7 @@ For specific questions you can check [[FAQ]]. If you discover any feature that w
 Check [[everything about input data]] for smudgeplot. Or follow the one nice tutorial guiding the analysis all the way from raw reads to the final smudgeplot. If you feel like making a new one, or if you wish us to try make another species; feel free to contribute or leave us a comment :-).
 
 - [[tutorial strawberry]]
-- [[tutorial sacharomyces]]
+- [[tutorial saccharomyces]]
 
 ## Citation
 
