@@ -6,4 +6,4 @@ Smudgeplot require genomic kmers to pair, especially for very homozygous genomes
 ### Tutorials
 
 - [[diploid and octoploid strawberries|tutorial-strawberry]]
-- [[tetraploid yeast|tutorial-sacharomyces.md]]
+- [[tetraploid yeast|tutorial-saccharomyces.md]]
