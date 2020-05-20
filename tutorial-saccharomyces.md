@@ -1,11 +1,10 @@
-### with Hindsight
+### with hindsight
 
-
-The sneaky part in this
+The default smudgeplot was misleading. There was a smudge on an unexpected place, and I thought it's because of too low cutoff (parameter L), but the problem was somewhere else. The sneaky part in this dataset was that there is no AB smudge and to figure that the "mysterious smudge" is just a problem of 1n coverage estimate and incorrect smudge annotation as a consequence. Once smudgeplot is told what is the expected monoploid coverage, everything starts to make sense.
 
 ### Intro to the funky yeast
 
-There is [an open issue](https://github.com/KamilSJaron/smudgeplot/issues/31#issuecomment-625979647) asking about a strange smudgeplot of supposedly tetraploid sacharomyces.
+There is [an open issue](https://github.com/KamilSJaron/smudgeplot/issues/31#issuecomment-625979647) asking about a strange smudgeplot of supposedly tetraploid saccharomyces.
 
 ![strange_smudgeplot](https://user-images.githubusercontent.com/5849554/81441461-ad453480-9126-11ea-8b27-bc1bd70b9069.png)
 
@@ -42,7 +41,7 @@ Alright. We see three peaks, ~15x, ~30x and ~60x. So the only question is if the
 ```
 kmc_dump -ci15 -cx3000 kmer_counts kmer_k21_L15.dump
 smudgeplot.py hetkmers -o kmer_pairs_L15 < kmer_k21.dump
-smudgeplot.py plot -o sacharomyces_L15 -t "yeast" kmer_pairs_L15_coverages.tsv
+smudgeplot.py plot -o saccharomyces_L15 -t "yeast" kmer_pairs_L15_coverages.tsv
 ```
 
 and indeed
@@ -62,7 +61,7 @@ then we will get a decent fit. The genome size is approximately right (14Mbp vs 
 The coverage has converaged to ~17x haploid coverage. Lets then redo the smudgeplot, while enforcing what we think is a haploid coverage
 
 ```
-smudgeplot.py plot -o sacharomyces_L15_n17 -n 17 -t "yeast" kmer_pairs_coverages.tsv
+smudgeplot.py plot -o saccharomyces_L15_n17 -n 17 -t "yeast" kmer_pairs_coverages.tsv
 ```
 
 and there you go...
