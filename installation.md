@@ -1,12 +1,23 @@
-## Installation of smudgeplot
+## Installation via conda
 
-Here we will cover how to install smudgeplot.
-The first step is the same regardless of the type of installation you wish to do - download this repository
+The easiest way is certainly using [conda](https://docs.conda.io/en/latest/miniconda.html), where [smudgeplot package](https://bioconda.github.io/recipes/smudgeplot/README.html#package-smudgeplot) is available. If you have `conda` installed, getting smudgeplot is simply
+
+```
+conda install -c bioconda smudgeplot
+```
+
+which installs the package to the currently active conda environment.
+
+## Latest commit installation
+
+If you really feel like you want to have the latest commit, you can directly install smudgeplot from the GitHub repository. The first step is to download this repository.
 
 ```
 git clone https://github.com/tbenavi1/smudgeplot
 cd smudgeplot
 ```
+
+For the installation you will also need R package `devtools`.
 
 <!-- ### virtual environment installation
 
@@ -80,14 +91,22 @@ Rscript install.R
 
 The python requirements should be installed already, these are very standard libraries that should be available on every cluster. If not, the dependencies can be installed in a [virtual environment](https://docs.python.org/3/tutorial/venv.html).
 
-Finally, you probably won't be allowed to install the script to `/usr/local/bin`, then you can install them somewhere where your console will see it (i.e. on one of the places specified in environmental variable `$PATH`). If you are not sure what I just asked you to do, check [the explanation of veriable PATH on wikipedia](https://en.wikipedia.org/wiki/PATH_(variable)) and [this page](https://stackoverflow.com/questions/14637979/how-to-permanently-set-path-on-linux-unix) that says how to change it or perhaps ask someone around.
+Finally, you probably won't be allowed to install the script to `/usr/local/bin`, then you can install them somewhere where your console will see it (i.e. on one of the places specified in environmental variable `$PATH`). If you are not sure what I just asked you to do, check [the explanation of veriable PATH on wikipedia](https://en.wikipedia.org/wiki/PATH_(variable)) and [this page](https://stackoverflow.com/questions/14637979/how-to-permanently-set-path-on-linux-unix) that says how to change it or perhaps ask someone around. Here is an example with `bin` directory located at your home (`~`)
 
 ```
-install -C exec/smudgeplot.py /home/my_account/bin
-install -C exec/smudgeplot_plot.R /home/my_account/bin
+mkdir -p ~/bin
+install -C exec/smudgeplot.py ~/bin
+install -C exec/smudgeplot_plot.R ~/bin
 ```
 
-where `/home/my_account/bin` must be mentioned in `PATH`. Again, you can verify that it works
+`~/bin` must be mentioned in `PATH`, so if it's not, you can add it by
+
+```
+export PATH="$PATH:~/bin" >> ~/.bashrc
+source ~/.bashrc
+```
+
+Again, you can verify that it works
 
 ```
 smudgeplot.py --version
