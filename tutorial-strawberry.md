@@ -1,6 +1,6 @@
 ---
 
-Note: This is a tutorial using [smudgeplot v0.2.1](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.2.1), to see this tutorial using [version v0.1.3](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.1.3) look at
+This is a tutorial using [smudgeplot v0.2.1](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.2.1)
 
 Previous versions:
  - [version v0.1.3](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.1.3) - [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/strawberry-tutorial/d80217c66420ac1ef2b935329725f9e23e6db6de).
