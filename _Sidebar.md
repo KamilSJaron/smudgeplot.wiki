@@ -6,5 +6,5 @@
 
 **Tutorials**
 
-- [[tutorial sacharomyces]]
+- [[tutorial saccharomyces]]
 - [[tutorial strawberry]]
