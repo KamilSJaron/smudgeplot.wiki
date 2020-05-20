@@ -48,7 +48,7 @@ and indeed
 
 ![replicated_smudgeplot](https://user-images.githubusercontent.com/8181573/82442136-fa19fb00-9a96-11ea-90c3-b11053108257.png)
 
-Alright, what is going on? The 2n estimate is ~35x (but by the annotation it seems it's slightly less). The AA and AB smudges are therefore (a bit less than) ~70x. Hence they probably correspond to pairing of 15x peak with 45x peak in the AA case and kmers from 30x peak with itself. Interesting enough, there is no smudge ~30x, where one would expect one made of kmer pairs between 1n peak, which is the main reason why the smudgeplot was confused with the annotation of smudges. So perhaps the smudge is real, but misnnotated and the ~15x is a real genomic peak. So if we fit a tetraploid model with a coverage prior = 16 (it will converge on the best fitting value)
+Alright, what is going on? The 2n estimate is ~35x (but looking the smudge behind the annotation, it seems it's slightly less). Therefore the AA and AB smudges are (a bit less than) ~70x. Hence they probably correspond to pairing of 15x peak with 45x peak in the AA case and kmers from 30x peak with itself. Interesting enough, there is no smudge ~30x, where one would expect one made of kmer pairs between 1n peak, which is the main reason why the smudgeplot was confused with the annotation of smudges. So perhaps the smudge is real, but misannotated and the ~15x is a real genomic peak. So if we fit a tetraploid model with a coverage prior = 16 (it will converge on the best fitting value)
 
 ```
 genomescope.R -i kmer_k21.hist -k 21 -p 4 -o . -l 16 -n Scer_genomescope_p4
@@ -58,7 +58,7 @@ then we will get a decent fit. The genome size is approximately right (14Mbp vs 
 
 ![strange_genomescope2](https://user-images.githubusercontent.com/8181573/82442622-ee7b0400-9a97-11ea-8a22-c1990e7348ce.png)
 
-The coverage has converaged to ~17x haploid coverage. Lets then redo the smudgeplot, while enforcing what we think is a haploid coverage
+The coverage has converged to ~17x haploid coverage. Lets then redo the smudgeplot, while enforcing what we think is a haploid coverage
 
 ```
 smudgeplot.py plot -o saccharomyces_L15_n17 -n 17 -t "yeast" kmer_pairs_coverages.tsv
