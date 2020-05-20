@@ -25,4 +25,9 @@ For specific questions you can check [[FAQ]]. If you discover any feature that w
 
 Check [[everything about input data]] for smudgeplot. Or follow the one nice tutorial guiding the analysis all the way from raw reads to the final smudgeplot. If you feel like making a new one, or if you wish us to try make another species; feel free to contribute or leave us a comment :-).
 
-- [[strawberry tutorial]]
+- [[tutorial strawberry]]
+- [[tutorial sacharomyces]]
+
+## Citing smudgeplot
+
+Ranallo-Benavidez, T.R., Jaron, K.S. & Schatz, M.C. GenomeScope 2.0 and Smudgeplot for reference-free profiling of polyploid genomes. Nat Commun 11, 1432 (2020). https://doi.org/10.1038/s41467-020-14998-3
