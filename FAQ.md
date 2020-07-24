@@ -2,7 +2,7 @@
 
 
 Yes. Right now heterozygous kmers are those that:
-- are exactly one SNP from each other in the middle nucleotide ( for instance ATGATCA ATGCTCA)
+- are exactly one SNP from each other (for instance AATCA ACTCA)
 - form a unique pair (i.e. there are no other kmers one SNP away from them. for instance ATGATCA ATGCTCA ATGGTCA would be discarded - they three not two)
 
 Like this we heavily subsample the genome, but so far this was very sufficient to sample enough heterozygous kmers to see the genome structure.
