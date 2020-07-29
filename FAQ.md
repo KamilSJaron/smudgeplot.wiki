@@ -39,3 +39,6 @@ And mainly we do NOT use reference genome, de-novo genome assembly, mapping or b
 
 More than ~50x, but as much as you can. For details check wikipage [[everything about input data]].
 
+##### 6. How does look like a smudgeplot of a haploid species?
+
+The interpretation of haploid genome smudgeplot would be very similar to the interpretation of smudgeplots of completely homozygous diploid genomes - all the real genomic kmer pairs represent genomic paralogs, therefore, smudgeplot would be a visualisation of the paralog structure of the genome. Keep in mind for the interpretation that only kmers that are 1 nucleotide from each other are considered as pairs which means that more diverged paralogs won't be detected.
