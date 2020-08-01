@@ -2,7 +2,7 @@ A script that reads a file with kmer pair sequences and a file with their corres
 
 For example, to extract the core kmer pairs of the AAB smudge in the smudgeplot in the README file, you could run this module with specified parameters `-minc 500 -maxc 700 -minr 0.3 -maxr 0.367` and it would sub-select kmers falling in the following rectange
 
-INCLUDE IMAGE
+![smudge_extract_example](https://user-images.githubusercontent.com/8181573/89104152-fe578280-d40e-11ea-8b25-b5d25614fb19.png)
 
 The header of each kmer has a follwing format `>kmer_<INDEX>_<1/2>_<COV>`; the `<INDEX>` is 0-based order of the kmer in the kmer pair file; `<1/2>` is corresponding to the two kmers in the pair (1/2 correspond to the one with the smaller/higher coverage) and `cov` is the frequency of the kmer in the original read set.
 
