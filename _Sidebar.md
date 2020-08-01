@@ -3,6 +3,7 @@
 - [[smudgeplot cutoff]]
 - [[smudgeplot hetkmers]]
 - [[smudgeplot plot]]
+- [[smudgeplot extract]]
 
 **Tutorials**
 
