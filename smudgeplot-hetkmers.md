@@ -31,3 +31,17 @@ The default algorithm extracts kmers pairs different by any nt, which mean that 
 This algorithm was introduced as a way how to speed up the extraction process and reduce the memory requirements to a moreless constant (it's less than 10G). And in this sense we works very well, we managed to process ~8.5Gbp genome in just a few hours. So if you feel like experimenting, you can fiddle with `--middle`.
 
 One really important note, you need to have the kmer dump on input alphabetically sorted (kmc has not problem in generate the dump sorted).
+
+#### Output
+
+Two files are generated: `<output_pattern>_coverages.tsv` and `<output_pattern>_sequences.tsv`. The coverage file has the following format
+
+```
+136	538
+236	436
+202	212
+221	393
+...
+```
+
+The less covered kmer is always in the first column. This is important as the R part of the program assumes this coverage sorting when calculating normalized minor kmer coverage (simply because R is not the fastest program to sort too many kmers). The file with sequences contains corresponding kmer sequences.
