@@ -13,7 +13,7 @@ which installs the package to the currently active conda environment.
 If you really feel like you want to have the latest commit, you can directly install smudgeplot from the GitHub repository. The first step is to download this repository.
 
 ```
-git clone https://github.com/tbenavi1/smudgeplot
+git clone https://github.com/KamilSJaron/smudgeplot
 cd smudgeplot
 ```
 
