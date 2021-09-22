@@ -6,18 +6,21 @@ The easiest way is certainly using [conda](https://docs.conda.io/en/latest/minic
 conda install -c bioconda smudgeplot
 ```
 
-which installs the package to the currently active conda environment.
+which installs the package to the currently active conda environment. Note that the conda package does not contain the `smudge_pairs` program for more efficient extraction of k-mer pairs. To install `smudge_pairs`, see [tbenavi1/KMC](https://github.com/tbenavi1/KMC).
 
 ## Latest commit installation
 
-If you really feel like you want to have the latest commit, you can directly install smudgeplot from the GitHub repository. The first step is to download this repository.
+To install and Smudgeplot, you will need `python3` and `R` with a couple of standard packages. Here are step by instructions to install smudgeplot assuming you have both `python3` and `R` installed already as well as R package `devtools` (the rest of the dependencies are installed automatically).
+
+Download this repository
 
 ```
 git clone https://github.com/KamilSJaron/smudgeplot
 cd smudgeplot
 ```
 
-For the installation you will also need R package `devtools`.
+The next step will dependent wither it will be a local or global installation.
+
 
 <!-- ### virtual environment installation
 
