@@ -117,7 +117,7 @@ smudgeplot.py --version
 
 ### Reported errors
 
-In some instances (reported in an virtual machine Ubuntu install [[94]]), there is a strange error popping when plotting.
+In some instances (reported in an virtual machine Ubuntu install in inssue [#94](https://github.com/KamilSJaron/smudgeplot/issues/94#issuecomment-994750535)), there is a strange error popping when plotting.
 
 ```
 Warning messages:
