@@ -115,6 +115,21 @@ Again, you can verify that it works
 smudgeplot.py --version
 ```
 
+### Reported errors
+
+In some instances (reported in an virtual machine Ubuntu install [[94]]), there is a strange error popping when plotting.
+
+```
+Warning messages:
+1: In png(paste0(args$output, "_smudgeplot_log10.png")) :
+  unable to load shared object '/home/ubuntu/miniconda3/envs/smudgeplot/lib/R/library/grDevices/libs//cairo.so':
+  libXrender.so.1: cannot open shared object file: No such file or directory
+2: In png(paste0(args$output, "_smudgeplot_log10.png")) :
+  failed to load cairo DLL
+```
+
+this seems to be resolved by `conda install -c conda-forge xorg-libxrender`.
+
 <!-- Installation might be bit more sneaky, you can either use virtual environment as described above, or you can install the modules locally by adding `--user` flag
 
 ```
