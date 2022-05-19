@@ -42,3 +42,7 @@ More than ~50x, but as much as you can. For details check wikipage [[everything 
 ##### 6. How does look like a smudgeplot of a haploid species?
 
 The interpretation of haploid genome smudgeplot would be very similar to the interpretation of smudgeplots of completely homozygous diploid genomes - all the real genomic kmer pairs represent genomic paralogs, therefore, smudgeplot would be a visualisation of the paralog structure of the genome. Keep in mind for the interpretation that only kmers that are 1 nucleotide from each other are considered as pairs which means that more diverged paralogs won't be detected.
+
+##### 7. Can I run smudgeplot on long reads?
+
+You certainly can run using PacBio HiFi reads, the corrected long reads (as output by Canu) are not as good, but if you have sufficient coverage it is very likely you will be able to fit the genomescope to the k-mer spectrum. To decide if there is a point in running smudgeplot, one needs to look at the k-mer spectrum - does it have meaningfully distinct genomic peaks? Are they at least-moreless separated from the sequencing errors? If the answer to both is yes, then smudgeplot should work as well.
