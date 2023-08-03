@@ -46,3 +46,7 @@ The interpretation of haploid genome smudgeplot would be very similar to the int
 ##### 7. Can I run smudgeplot on long reads?
 
 You certainly can run using PacBio HiFi reads, the corrected long reads (as output by Canu) are not as good, but if you have sufficient coverage it is very likely you will be able to fit the genomescope to the k-mer spectrum. To decide if there is a point in running smudgeplot, one needs to look at the k-mer spectrum - does it have meaningfully distinct genomic peaks? Are they at least-moreless separated from the sequencing errors? If the answer to both is yes, then smudgeplot should work as well.
+
+##### 8. How are individual smudgeplot versions named?
+
+Window types in order listed [here](https://www.homestratosphere.com/types-of-windows/).
