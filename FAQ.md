@@ -53,5 +53,5 @@ Window types in order listed [here](https://www.homestratosphere.com/types-of-wi
 
 ##### 9. Can I use smudgeplot on reduced representation sequencing?
 
-RAD-seq, exon sequencing, or any other form of reduced representation sequencing is unfortunately difficult to process. These datasets show massive coverage variations and biases that usually generate a very misleading picture. In principle with removed optical duplicates and with careful consideration of the data one could use the same principles to determine ploidy, but it won't be out of box using smudgeplots and is not supported by the current version.
+RAD-seq, exon sequencing, or any other form of reduced representation sequencing is unfortunately difficult to process. These datasets show massive coverage variations and biases that usually generate a very misleading picture. In principle with removed PCR and optical duplicates and with careful consideration of the data one could use the same principles to determine ploidy, but it won't be out of box using smudgeplots and is not supported by the current version.
 
