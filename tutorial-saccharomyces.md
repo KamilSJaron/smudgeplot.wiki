@@ -15,8 +15,7 @@ Looking at the posted smudgeplot - yeah, it's really weird. Beside the AB smudge
 Get the data
 
 ```
-wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR326/001/SRR3265401/SRR3265401_1.fastq.gz
-wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR326/001/SRR3265401/SRR3265401_2.fastq.gz
+wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR326/001/SRR3265401/SRR3265401_[12].fastq.gz
 ```
 
 Use `kmc` to get a kmer database (`kmer_counts`)
