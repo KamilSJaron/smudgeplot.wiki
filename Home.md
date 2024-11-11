@@ -2,7 +2,7 @@ Welcome to the smudgeplot wiki! The basic [[idea]] is to visualize kmer pairs th
 
 ## Installation
 
-Check [[installation]] wiki page.
+For installation look at README files.
 
 ## Documentation
 
