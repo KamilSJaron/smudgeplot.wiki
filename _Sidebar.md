@@ -1,9 +1,7 @@
 **Smudgeplot components**
 
-- [[smudgeplot cutoff]]
 - [[smudgeplot hetkmers]]
-- [[smudgeplot plot]]
-- [[smudgeplot extract]]
+- [[smudgeplot all]]
 
 **Tutorials**
 
