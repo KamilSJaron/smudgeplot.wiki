@@ -13,23 +13,19 @@ The coverage variation is dependent on many things
 
  We don't directly estimate coverage variation in smudgeplot, but you can sort of see it on how "blury" the smudges are, you can also see it on the kmer profile produced by GenomeScope, the wider the coverage distributions are, the more variation is there.
 
-To sum up, if you have >100x per haplotype, the smudgeplot should be really nice.
-If you have nice libraries and >25x per haplotype, the smudgeplot should be really nice. If you have less than that or there is something else going on (like whole genome amplification), smudgeplot probably won't be very informative.
+To sum up, if you have >25x per haplotype the smudgeplot should be really nice. If you have less than that or there is something else going on (like whole genome amplification), smudgeplot might won't be very informative. **Always make a k-mer spectrum too**, look here for [joint-interpretation-of-smudgeplot-and-GenomeScope|details].
 
 ##### Why PCR libraries or WGA are problematic?
 
 PCR and whole genome amplification especially (WGA) increase variance in coverage. For example, if my genome is sequenced on 30x using PCR free libraries, majority of positions in the genome will be sequenced let's say 20 - 40x and practically all of them will be between 10 - 50x. However, the same coverage with PCR will lead to certain positions with coverage 200x and others not sequenced at all. It practically means that the smudges no the smudgeplot will be way more smudgy (blurry/blended/?) and that needs to me compensated with a lot of coverage. We have successfully made a reasonable smudgeplot of a sample with WGA and ~100x, trying with less is playing with fire.
 
-### Can I use mate pairs?
+### What kind of data can I input?
 
-Theoretically you can. If you have sufficient coverage from pair-end / single end reads (>50x), I would probably try without mate pairs first.
+Anything with a reasonable error rate should do! Modern ONT, HiFi and Illumina wgs libraries are all fine, other technologies were not tested, but there is no reason to think they should not work.
 
-The reason is that mate pair library is constructed using circularization of fragments using linker adapters and subsequent fragmentation and pair-end sequencing.
-This process is way more complicated than simple pair-end sequencing and results in lot of adapters sequenced. For the same reason mate-pairs are rarely used for genome assembly (they are rather used for scaffolding).
-
-However, we have never tried it with mate pairs. Maybe my worry is not in place and maybe it will work just find. If you try, definitely let me know :-).
+Some other types of libraries (instead of wgs) might not be optimal, namely HiC is not a good library to genome profiling as it is disproportionally amplifies different regions of the genome based on their accessibility, the whole concept of 1n coverage is rather problematic for HiC. For other type, you should just think a bit about how is the library constructed - and would that process mess with the expected coverage? If it's yes, or maybe, proceed with caution. 
 
 ### Garbage in, garbage out
 
-I am not trying to be mean. But if your smudgplot looks like a mess, it's very likely that your assembly will also be a mess, because smudgeplot is a direct visualization of your data.
+I am not trying to be mean. But if your smudgeplot looks like a mess, it's very likely that your assembly will also be a mess, because smudgeplot is a direct visualisation of your data.
 More the smudges are separated, more chances there are that the assembler will be able to guess how many times the kmer is in the genome.
