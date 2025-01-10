@@ -1,3 +1,9 @@
+This tutorial is for v0.4.0.
+
+ - [version v0.2.4](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.2.4) - 
+[the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/tutorial-saccharomyces/985226cf73d679b58824f12684c91472efe75282)
+
+
 ### with hindsight
 
 The default smudgeplot was misleading. There was a smudge on an unexpected place, and I thought it's because of too low cutoff (parameter L), but the problem was somewhere else. The sneaky part in this dataset was that there is no AB smudge and to figure that the "mysterious smudge" is just a problem of 1n coverage estimate and incorrect smudge annotation as a consequence. Once smudgeplot is told what is the expected monoploid coverage, everything starts to make sense.
@@ -18,18 +24,16 @@ Get the data
 wget ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR326/001/SRR3265401/SRR3265401_[12].fastq.gz
 ```
 
-Use `kmc` to get a kmer database (`kmer_counts`)
+Use `fastK` to get a kmer database (`kmer_db`)
 
 ```
-mkdir tmp logs # create a directory for temporary files
-ls SRR3265401_1.fastq.gz SRR3265401_2.fastq.gz > FILES # create a file with both the raw read files
-kmc -k21 -t16 -m64 -ci1 -cs10000 @FILES kmer_counts tmp # run kmc
+FastK -v -t10 -k21 -M16 -T4 *_[12].fastq.gz -Nkmer_db
 ```
 
 I suspected that the L is too low, hence we should look at the kmer histogram. I fit there a default diploid GenomeScope model, because I more care about the shape of the histogram than anything else at this point
 
 ```
-kmc_tools transform kmer_counts histogram kmer_k21.hist -cx10000
+Histex -G kmer_db > kmer_k21.hist
 genomescope.R -i kmer_k21.hist -k 21 -p 2 -o . -n Scer_genomescope
 ```
 
@@ -38,33 +42,31 @@ genomescope.R -i kmer_k21.hist -k 21 -p 2 -o . -n Scer_genomescope
 Alright. We see three peaks, ~15x, ~30x and ~60x. So the only question is if the smallest peak the 1n of the genome? I also expect that choosing L = 15 and high U (3000) would generate a smudgeplot similar to the one posted
 
 ```
-kmc_dump -ci15 -cx3000 kmer_counts kmer_k21_L15.dump
-smudgeplot.py hetkmers -o kmer_pairs_L15 < kmer_k21.dump
-smudgeplot.py plot -o saccharomyces_L15 -t "yeast" kmer_pairs_L15_coverages.tsv
+smudgeplot.py hetmers -L 15 -t 4 -o kmerpairs_L15 --verbose kmer_db
+smudgeplot.py all -o saccharomyces_L15 -t "yeast" kmerpairs_L15_text.smu
 ```
 
-and indeed
+and indeed, it is somewhat similar. However, the updated version of smudgeplot actually deal much better with low-coverage datasets and even with the same settings the 1n coverage inference and the tetraploid structure of the genome is apparent. 
 
-![replicated_smudgeplot](https://user-images.githubusercontent.com/8181573/82442136-fa19fb00-9a96-11ea-90c3-b11053108257.png)
+<img width="816" alt="Screenshot 2025-01-10 at 23 10 01" src="https://github.com/user-attachments/assets/47a611d1-aea0-474d-a63d-e153c985b1ce" />
 
-Alright, what is going on? The 1n estimate is ~35x (but looking the smudge behind the annotation, it seems it's slightly less). Therefore the AA and AB smudges are (a bit less than) ~70x. Hence they probably correspond to pairing of 15x peak with 45x peak in the AA case and kmers from 30x peak with itself. Interesting enough, there is no smudge around 30x, where one would expect one made of kmer pairs within 1n peak. The absence of pairs within the 1n peak is actually the main reason why the smudgeplot was confused with the annotation of smudges. So perhaps the smudge is real, but misannotated and the ~15x is a real genomic peak. So if we fit a tetraploid model with a coverage prior = 16 (it will converge on the best fitting value)
+How is that apparent? Well, only a tetraploid genome would predominantly feature tetraploid smudges (AAAB and AABB) while lacking any others. Nevertheless, if we chose lower L, we will likely see a much nicer plot as the smudges will be further from the coverage filter, say L = 5.
+
+```
+smudgeplot.py hetmers -L 5 -t 4 -o kmerpairs_L5 --verbose kmer_db
+smudgeplot.py all -o saccharomyces_L5 -t "yeast" kmerpairs_L5_text.smu
+```
+
+And indeed we qualitatively see the same picture, but it looks cleaner
+
+<img width="811" alt="Screenshot 2025-01-10 at 23 11 55" src="https://github.com/user-attachments/assets/75b9cee1-71d6-4397-ab1e-341305b71365" />
+
+Now that we know we have a tetraploid and that we also have a good idea about the 1n coverage (around 16x), we can fit the genomescope model with the appropriate ploidy and coverage prior
 
 ```
 genomescope.R -i kmer_k21.hist -k 21 -p 4 -o . -l 16 -n Scer_genomescope_p4
 ```
 
-then we will get a decent fit. The genome size is approximately right (14Mbp vs expected 12Mbp) and at least the spacing of the individual peaks seems to be exactly matching the tetraploid model
-
 ![strange_genomescope2](https://user-images.githubusercontent.com/8181573/82442622-ee7b0400-9a97-11ea-8a22-c1990e7348ce.png)
 
-The coverage has converged to ~17x haploid coverage. Lets then redo the smudgeplot, while enforcing what we think is a haploid coverage
-
-```
-smudgeplot.py plot -o saccharomyces_L15_n17 -n 17 -t "yeast" kmer_pairs_coverages.tsv
-```
-
-and there you go...
-
-![reannotated_smudgeplot](https://user-images.githubusercontent.com/8181573/82443054-bf18c700-9a98-11ea-8d6b-e23cb700510f.png)
-
-we get a tetraploid smudgeplot.
+And Voilà, the genome size is approximately right (14Mbp vs expected 12Mbp) and the spacing of the individual peaks seems to be exactly matching the tetraploid model. GenomeScope and Smudgeplot converged on similar 1n coverages and both look very sane in the context of expected biology. Genome profiling well done.
