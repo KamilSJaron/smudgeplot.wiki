@@ -30,44 +30,39 @@ great, we got 70.1GB of data, 109G base pairs, corresponding to approximately 50
 
 ### 2. Extract kmer pairs
 
-Now we would like to build a database of all 21-mers using kmc
+Now we would like to build a database of all 31-mers using FastK
 
 ```bash
-FastK -v -t10 -k21 -M16 -T4 DRR013884_[12].fastq.gz -Nkmer_db
+FastK -v -t10 -k31 -M16 -T4 DRR013884_[12].fastq.gz -Nkmer_db
 ```
 
 We expect coverage to be enormous therefore we can just chose a really high cutoff hopefully filtering out all the sequencing errors. Now let's extract all the kmers with coverage >100x.
 
-```kmer_db
-smudgeplot.py hetmers -L 15 -t 4 -o kmerpairs_L15 --verbose kmer_db
+```
+smudgeplot.py hetmers -L 100 -t 4 -o kmerpairs_L100 --verbose kmer_db
 ```
 
-now we got a file `kmerpairs_L15_text.smu` that contains kmer pair coverages and their respective frequency in the dataset.
+now we got a file `kmerpairs_L100_text.smu` that contains kmer pair coverages and their respective frequency in the dataset.
 
 ### 3. Generate a smudgeplot
 
 We need to feed the coverage file to the R script that will plot the smudgeplot and estimate ploidy, specify input file (`-i`), output name (`-o`) and a title for the plot so you will know what are you looking at (argument `-t`). We also expect a high coverage dataset given how big are the files and how small usually strawberry genomes are, so we can ramp up the coverage range that is tested for 1n coverage by specifying `-cov_max` parameter
 
 ```
-smudgeplot.py all -cov_max 200 -o f_iinumae -t "Fragaria iinumae" kmerpairs_L15_text.smu 
+smudgeplot.py all -cov_min 100 -cov_max 200 -o f_iinumae -t "Fragaria iinumae" kmerpairs_L100_text.smu 
 ```
 
----- not updated under this line, work in progress ---
+And that's it. Now a smugleplot are plotted on both the linear (`f_iinumae_smudgeplot.pdf`) and the log scale (`f_iinumae_smudgeplot_log10.pdf`). All the information is embedded in the figures, with smudge sizes also stored in the `_smudge_sizes.txt` file. Sometimes it's easier to look at the logscale smudges sometimes non-transformed. This time log transformation made a clear picture
 
-And that's it. Now a smugleplot are plotted on both the linear (`f_iinumae_smudgeplot.png`) and the log scale (`f_iinumae_smudgeplot_log10.png`). All the information is embedded in the figures, but it's also saved in `f_iinumae_summary_table.tsv` file. Sometimes it's easier to look at the logscale smudges sometimes non-tranformed. This time log transformation made a clear picture
+![Screenshot 2025-01-13 at 10 04 02](https://github.com/user-attachments/assets/6b17a6dc-ed39-47cc-a08c-01f8ee6d440f)
 
-![](https://user-images.githubusercontent.com/8181573/46482874-bf4a4d00-c7f6-11e8-920d-7aae44a8db18.png)
-
-Oh heck, this _Fragaria_ species seems to be tetraploid OR a species with a lot of closely related paralogs (approximately twice more than heterozygous loci). The reason is that we searched for loci that are exactly one SNP from each other, if there are two homozygous loci that are exactly one nucleotide different, I will pick them up as AABB. If the smudge would be strong around AAAB, the evidence for tetraploidy would be stronger since such paralog structure would be more than peculiar. Alright, is this a tetraploid??
+Oh heck, this _Fragaria_ species seems to be tetraploid OR a rather homozygous species with a lot of closely related duplications. The reason is that we searched for loci that are exactly one SNP from each other, if there are two homozygous loci that are exactly one nucleotide different, I will pick them up as AABB. If the smudge would be strong around AAAB, the evidence for tetraploidy would be stronger since such paralog structure would be more than peculiar. Alright, is this a tetraploid??
 
 All the literature I found were talking about this species as the basal branching _Fragaria_ lineage that is diploid. However in [Potter et al. 2000](https://www.jstor.org/stable/2666646?seq=1#metadata_info_tab_contents) they found an octoploid strawberry plant that was determined as _Fragaria iinumae_ and reclassified subsequently. Maybe this individual that was sequenced is also a hybrid, but more likely it's just the duplication story and false inference from the side of smudgeplot?! Just to make sure that I have not done something stupid I run also [GenomeScope](https://github.com/tbenavi1/genomescope) (a step I have omitted at the beginning).
 
 ```
-Histex -G kmer_db > kmer_k21.hist
-genomescope.R -i kmer_k21.hist -k 21 -p 2 -o . -n Scer_genomescope
-
-kmc_tools transform kmer_counts histogram kmer_k21.hist -cx10000
-Rscript genomescope.R -i kmer_k21.hist -k 21 -p 2 -o . -n Fiinumae_genomescope
+Histex -G kmer_db > kmer_k31.hist
+genomescope.R -i kmer_k31.hist -k 31 -p 2 -o . -n Fiinumae_genomescope
 ```
 
 ![](https://user-images.githubusercontent.com/8181573/46483010-ff113480-c7f6-11e8-9455-8f6a720ff72d.png)
@@ -97,18 +92,17 @@ done
 ```
 ### 2. Calculate kmer pairs
 
-Let's count kmers using kmc. This time we are not that sure what we are dealing with, so we want to extract a histogram of kmers as well to determine L and U:
+Let's again count kmers using FastK. This time we are not that sure what we are dealing with, so we want to extract a histogram of kmers as well to determine L:
 
 ```bash
-ls *.fastq.gz > FILES
-kmc -k21 -m64 -ci1 -cs10000 @FILES kmer_counts tmp
-kmc_tools transform kmer_counts histogram kmer_k21.hist
+FastK -v -t10 -k31 -M16 -T4 *_[12].fastq.gz -Nkmer_db
+Histex -G kmer_db > Fara_kmer_k31.hist
 ```
 
-I would like to see the kmer spectra first before deciding about L and U. It also help not to fall into the same trap as with the _F. iinumae_ smudgeplot.
+I would like to see the kmer spectra first before deciding about L. It also help not to fall into the same trap as with the _F. iinumae_ smudgeplot.
 
 ```bash
-Rscript genomescope.R -i kmer_k21.hist -k 21 -p 2 -o . -n Fananassa_genomescope 10000
+genomescope.R -i Fara_kmer_k31.hist -k 31 -p 2 -o . -n Fananassa_genomescope
 ```
 
 The histogram:
@@ -119,29 +113,28 @@ The log-log histogram of the same data
 
 ![](https://user-images.githubusercontent.com/8181573/46479640-cfaaf980-c7ef-11e8-87bf-e205318cd904.png)
 
-It seems that the haploid genome coverage is ~60x (visible on the non-tranformed histogram), then we also see on the log-log histogram that the last big bump is somewhere bellow 1000x. We can either decide just form the histograms (L=30 and U=2000 would be reasonable choice to me) or we can run script `kmer_cov_cutoff.R` to estimate it from the histogram using a simple algorithm for detection of local minima. The script return L=26 and U=600. These are perhaps also alright values, but just to be sure that we capture also duploications in the polyploid genome we choose U twice higher. While dumping kmers we can directly pipe them to the scripts for the computation of the kmer pairs. Note that this process might require up to 200GB of RAM, there are many more kmers than in the previous species.
+It seems that the haploid genome coverage is ~60x (visible on the non-tranformed histogram), then we also see on the log-log histogram that the last big bump is somewhere bellow 1000x. We need to decide by looking at the histograms (L=30 would be reasonable choice to me). 
 
 ```bash
-L=$(smudgeplot.py cutoff kmer_k21.hist L) # 26
-U=1200
-kmc_dump -ci$L -cx$U kmer_counts /dev/stdout | smudgeplot.py hetkmers -o kmer_pairs
+L=30
+smudgeplot.py hetmers -L "$L" -t 4 -o kmerpairs_L"$L" kmer_db
 ```
 
 ### 3. Generate smudgeplot
 
-Finally we run smudgeplot
+Finally we generate a smudgeplot
 
 ```bash
-smudgeplot.py plot -o f_ananassa kmer_pairs_coverages.tsv
+smudgeplot.py all -cov_min 40 -cov_max 150 -o f_ananassa -t "Fragaria x ananassa" kmerpairs_L"$L"_text.smu 
 ```
 
-Last time I have shown log transformed smudges, this time I plot the data on a linear scale because smudges are too much overlapping and due to log scale one could not see so clearly the edges of smudges.
+Let's look again at the log transformed smudges
 
-![](https://user-images.githubusercontent.com/8181573/56972012-8abf2980-6b6a-11e9-9c11-1206aad84ef1.png)
+![Screenshot 2025-01-13 at 10 20 24](https://github.com/user-attachments/assets/f0da7ac8-70b1-4eb9-a34e-50553bcdcd17)
 
-Wow, finally something interesting. It looks like we are dealing with an octaploid and the evidence seems robust since it comes mostly from AAAAAABB loci (the legend is not showing smudges with more than 6 letters, to see the smudges check out the `summary_table.tsv` file). It also seems that the genome structure is AAAABBCC, where A and B are more closely related than C (because the smudge AAAAAABB is the brightest) and because there is quite bright AAAABB smudge suggesting senario where two haplotypes (let's say CC) do have a fixed indel and therefore we detect them as a hexploid loci. Analogically we could interpret the AABB smudge...
+Wow, finally something interesting. It looks like we are dealing with an octoploid give the high abundance of AAAAAABB loci. It also seems that the genome structure is AAAABBCC, where A and B are more closely related than C (because the smudge AAAAAABB is the brightest) and because there is quite bright AAAABB smudge suggesting senario where two haplotypes (let's say CC) do have a fixed indel and therefore we detect them as a hexploid loci. Analogically we could interpret the AABB smudge...
 
-I could discuss this a whole day long, but I guess you got the point, so that's it. You made a really beautiful "smudgeplot alla fragola" and now you are ready for your own data.
+Compared to previous version, there are two noteworthy changes - we don't "predict" ploidy anymore - smudgeplot never has a good evolutionary model, we always just looked at the ploid with the most k-mer pairs and said that's the predicted ploidy. With that model, a user can make that assessment themself, but at least, this time people won't just look at whatever is there predicted and take it for granted. The thing is - it's context dependent. This species is certainly octoploid, given how much more 8-ploid k-mer pairs are there in comparison to regular genomes (tons vs usually none) and that is even if there would be a few less k-mers in 8-ploid state compared to diploid state. We are working on an evolutionary model that would make a real prediction, but till then, we would like users to understand these plots and make the assessment themselves.
 
 ## What more?
 
