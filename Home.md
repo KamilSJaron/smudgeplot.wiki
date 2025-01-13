@@ -30,13 +30,11 @@ Check [[everything about input data]] for smudgeplot. Or follow the one nice tut
 
 Version 0.4 Arched (currently recommended):
 - [[BGA24]]
+- [[tutorial strawberry]]
+- [[tutorial saccharomyces]]
 
 Version 0.3 Oriel (ok for high coverage datasets):
 - [[BGA23]]
-
-Version 0.2.5 Double hang with curtains (depreciated):
-- [[tutorial strawberry]]
-- [[tutorial saccharomyces]]
 
 ## Citation
 
