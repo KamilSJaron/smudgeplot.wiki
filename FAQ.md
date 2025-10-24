@@ -55,3 +55,7 @@ Window types in order listed [here](https://www.homestratosphere.com/types-of-wi
 
 RAD-seq, exon sequencing, or any other form of reduced representation sequencing is unfortunately difficult to process. These datasets show massive coverage variations and biases that usually generate a very misleading picture. In principle with removed PCR and optical duplicates and with careful consideration of the data one could use the same principles to determine ploidy, but it won't be out of box using smudgeplots and is not supported by the current version.
 
+##### 10. I get `TypeError: fmean() got an unexpected keyword argument 'weights'`
+
+This means you are using too old version of python for Smudgeplot. We require at least python 3.11, where the function fmean in the statistics package got the argument weights.
+
