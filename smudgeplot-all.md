@@ -3,7 +3,7 @@ This will ultimately be a end-to-end genome profiling task, but for now it is a 
 ### Usage
 
 ```
-usage: smudgeplot.py [-h] [-o O] [-cov_min COV_MIN] [-cov_max COV_MAX] [-cov COV] [-c C] [-t TITLE] [-ylim YLIM] [-col_ramp COL_RAMP] [--invert_cols] [infile]
+usage: smudgeplot [-h] [-o O] [-cov_min COV_MIN] [-cov_max COV_MAX] [-cov COV] [-c C] [-t TITLE] [-ylim YLIM] [-col_ramp COL_RAMP] [--invert_cols] [infile]
 
 positional arguments:
   infile                name of the input tsv file with covarages and frequencies.
