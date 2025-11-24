@@ -16,13 +16,15 @@ These tasks allow you to extract k-mer pairs out of a k-mer database and generat
 
 We recommend mainly using the README file and smudgeplot's --help for details about all the tasks (`smudgeplot --help` to get all the tasks, and `smudgeplot <task> --help` for details about parameters).
 
-<-- Currently there are five tasks you can perform using smudgeplot: -->
+Currently there are five tasks you can perform using smudgeplot:
 
-<-- - [[cutoff|]]: Calculate meaningful values for lower kmer histogram cutoff. -->
-<-- - [[hetmers]]: Calculate unique kmer pairs from a FastK k-mer database. -->
-<-- - [[peak_aggregation]]: Aggregates smudges using local aggregation algorithm. -->
-<-- - [[plot]]: Generate 2d histogram; infer ploidy and plot a smudgeplot. -->
-<-- - [[all]]: Runs all the steps (with default options). -->
+```
+smudgeplot cutoff            # Calculate meaningful values for lower kmer histogram cutoff.
+smudgeplot hetmers           # Calculate unique kmer pairs from a FastK k-mer database.
+smudgeplot peak_aggregation  # Aggregates smudges using local aggregation algorithm.
+smudgeplot plot              # Generate 2d histogram; infer ploidy and plot a smudgeplot.
+smudgeplot all               # Runs all the steps (with default options).
+```
 
 We made quite a lot of changes recently and this wiki is not entirely up to data. Most of the ideas are the same between versions (e.g. [[FAQ]] still might be useful for you), but if you are interested in tutorials, make sure you find one that is for the version of smudgeplot you are running. 
 
