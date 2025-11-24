@@ -3,7 +3,7 @@ This is an algorithm that extracts [kmer pairs](https://github.com/KamilSJaron/s
 ### Usage
 
 ```
-usage: smudgeplot hetkmers [-h] [-L L] [-t T] [-o O] [-tmp TMP] [--verbose] [infile]
+usage: smudgeplot hetmers [-h] [-L L] [-t T] [-o O] [-tmp TMP] [--verbose] [infile]
 
 Calculate unique kmer pairs from FastK k-mer database.
 
