@@ -1,11 +1,12 @@
 ---
 
-This is a tutorial using version [version v0.4.0](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.4.0)
+This is a tutorial using version [version v0.5.1](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.5.1).
 
 Previous versions:
  - [version v0.1.3](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.1.3) - [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/strawberry-tutorial/d80217c66420ac1ef2b935329725f9e23e6db6de).
  - [version v0.2.0](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.2.0) - [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/strawberry-tutorial/bb26ef8829f4556ddc25358d01762a8cb2ea094b).
  - [smudgeplot v0.2.1](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.2.1) - [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/tutorial-strawberry/485936eec505e6b5c3fa15332115eadba41c91b6).
+ - [smudgeplot v0.4.0](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.4.0) - [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/tutorial-strawberry/e60d8103278519a85b545e96d272fbb1ce0815c4)
 ---
 
 #  Strawberry Smudgeplot
@@ -39,17 +40,17 @@ FastK -v -t10 -k31 -M16 -T4 DRR013884_[12].fastq.gz -Nkmer_db
 We expect coverage to be enormous therefore we can just chose a really high cutoff hopefully filtering out all the sequencing errors. Now let's extract all the kmers with coverage >100x.
 
 ```
-smudgeplot.py hetmers -L 100 -t 4 -o kmerpairs_L100 --verbose kmer_db
+smudgeplot hetmers -L 100 -t 4 -o kmerpairs_L100 --verbose kmer_db
 ```
 
-now we got a file `kmerpairs_L100_text.smu` that contains kmer pair coverages and their respective frequency in the dataset.
+now we got a file `kmerpairs_L100.smu` that contains kmer pair coverages and their respective frequency in the dataset.
 
 ### 3. Generate a smudgeplot
 
 We need to feed the coverage file to the R script that will plot the smudgeplot and estimate ploidy, specify input file (`-i`), output name (`-o`) and a title for the plot so you will know what are you looking at (argument `-t`). We also expect a high coverage dataset given how big are the files and how small usually strawberry genomes are, so we can ramp up the coverage range that is tested for 1n coverage by specifying `-cov_max` parameter
 
 ```
-smudgeplot.py all -cov_min 100 -cov_max 200 -o f_iinumae -t "Fragaria iinumae" kmerpairs_L100_text.smu 
+smudgeplot all -cov_min 100 -cov_max 200 -o f_iinumae -t "Fragaria iinumae" kmerpairs_L100.smu 
 ```
 
 And that's it. Now a smugleplot are plotted on both the linear (`f_iinumae_smudgeplot.pdf`) and the log scale (`f_iinumae_smudgeplot_log10.pdf`). All the information is embedded in the figures, with smudge sizes also stored in the `_smudge_sizes.txt` file. Sometimes it's easier to look at the logscale smudges sometimes non-transformed. This time log transformation made a clear picture
@@ -117,7 +118,7 @@ It seems that the haploid genome coverage is ~60x (visible on the non-tranformed
 
 ```bash
 L=30
-smudgeplot.py hetmers -L "$L" -t 4 -o kmerpairs_L"$L" kmer_db
+smudgeplot hetmers -L "$L" -t 4 -o kmerpairs_L"$L" kmer_db
 ```
 
 ### 3. Generate smudgeplot
@@ -125,7 +126,7 @@ smudgeplot.py hetmers -L "$L" -t 4 -o kmerpairs_L"$L" kmer_db
 Finally we generate a smudgeplot
 
 ```bash
-smudgeplot.py all -cov_min 40 -cov_max 150 -o f_ananassa -t "Fragaria x ananassa" kmerpairs_L"$L"_text.smu 
+smudgeplot all -cov_min 40 -cov_max 150 -o f_ananassa -t "Fragaria x ananassa" kmerpairs_L"$L".smu 
 ```
 
 Let's look again at the log transformed smudges
