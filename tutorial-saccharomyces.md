@@ -44,7 +44,7 @@ Alright. We see three peaks, ~15x, ~30x and ~60x. So the only question is if the
 
 ```
 smudgeplot hetmers -L 15 -t 4 -o kmerpairs_L15 --verbose kmer_db
-smudgeplot all -o saccharomyces_L15 -t "yeast" kmerpairs_L15_text.smu
+smudgeplot all -o saccharomyces_L15 -t "yeast" kmerpairs_L15.smu
 ```
 
 and indeed, it is somewhat similar. However, the updated version of smudgeplot actually deal much better with low-coverage datasets and even with the same settings the 1n coverage inference and the tetraploid structure of the genome is apparent. 
@@ -55,7 +55,7 @@ How is that apparent? Well, only a tetraploid genome would predominantly feature
 
 ```
 smudgeplot hetmers -L 5 -t 4 -o kmerpairs_L5 --verbose kmer_db
-smudgeplot all -o saccharomyces_L5 -t "yeast" kmerpairs_L5_text.smu
+smudgeplot all -o saccharomyces_L5 -t "yeast" kmerpairs_L5.smu
 ```
 
 And indeed we qualitatively see the same picture, but it looks cleaner
