@@ -1,34 +1,43 @@
-A script that reads a file with kmer pair sequences and a file with their corresponding coverages and prints on the standard output all the kmers that follow the user specification in a fasta format. It can be thought as extraction of kmer pairs that fall in a user-defined rectangle within the smudgeplot.
+This subtask uses `.sma` file with annotation of coverages to individual smudges and the original k-mer database. The combination of the two will then be used to extract all the sequence of k-mer pairs for each of the smudges.
 
-For example, to extract the core kmer pairs of the AAB smudge in the smudgeplot in the README file, you could run this module with specified parameters `-minc 500 -maxc 700 -minr 0.3 -maxr 0.367` and it would sub-select kmers falling in the following rectange
+Example using data from the [Saccharomyces tutorial](tutorial-saccharomyces)
 
-![smudge_extract_example](https://user-images.githubusercontent.com/8181573/89104152-fe578280-d40e-11ea-8b25-b5d25614fb19.png)
+```
+smudgeplot extract kmer_db saccharomyces_L5.sma -o example
+```
 
-The header of each kmer has a follwing format `>kmer_<INDEX>_<1/2>_<COV>`; the `<INDEX>` is 0-based order of the kmer in the kmer pair file; `<1/2>` is corresponding to the two kmers in the pair (1/2 correspond to the one with the smaller/higher coverage) and `cov` is the frequency of the kmer in the original read set.
+There will be two output files `example.2A2B.txt` and `kmer_db.3A1B.txt` for k-mers from the two smudges. Each of the files is formatted as following
 
-Look at [[wikipage about mapping of these kmers using bwa|mapping-kmers-with-bwa]].
+```
+cg(g/a)atgcctctaataccaatc
+ccgctttatta(g/a)gcgaagcgg
+cg(a/g)atgcgtgaccgtatccgc
+aatcataaaaaa(t/c)accggtat
+aatcataaaaaaaaat(t/c)gagg
+ccgctttca(g/a)tgtgctagaac
+aatcataaaaatgacaac(g/a)at
+ccgctttcaaagaat(t/c)gaaga
+aatcataaaactcatctag(g/a)g
+cag(c/t)atgatggttccaagacc
+```
+
+We currently provide the feature as it is, and working on its utility. You might find useful [[wikipage about mapping of kmers using bwa|mapping-kmers-with-bwa]] if you would like to start experimenting with this feature.
 
 ### Usage
 
 ```
-usage: smudgeplot extract [-h] -cov COVERAGEFILE -seq SEQFILE -minc COUNTMIN
-                          -maxc COUNTMAX -minr RATIOMIN -maxr RATIOMAX > extracted_kmer_pairs.fasta
+usage: smudgeplot extract [-h] [-t T] [-o O] [-tmp TMP] [--verbose] infile sma
 
-Extract kmer pairs within specified coverage sum and minor covrage ratio
-ranges.
+Extract kmer pair sequences from a FastK k-mer database.
 
-optional arguments:
-  -h, --help            show this help message and exit
-  -cov COVERAGEFILE, --coverageFile COVERAGEFILE
-                        coverage file for the kmer pairs
-  -seq SEQFILE, --seqFile SEQFILE
-                        sequences of the kmer pairs
-  -minc COUNTMIN, --countMin COUNTMIN
-                        lower bound of the summed coverage
-  -maxc COUNTMAX, --countMax COUNTMAX
-                        upper bound of the summed coverage
-  -minr RATIOMIN, --ratioMin RATIOMIN
-                        lower bound of minor allele ratio
-  -maxr RATIOMAX, --ratioMax RATIOMAX
-                        upper bound of minor allele ratio
+positional arguments:
+  infile      Input FastK database (.ktab) file.
+  sma         Input annotated k-mer pair file (.sma).
+
+options:
+  -h, --help  show this help message and exit
+  -t T        Number of threads (default 4)
+  -o O        The pattern used to name the output (kmerpairs).
+  -tmp TMP    Directory where all temporary files will be stored (default /tmp).
+  --verbose   verbose mode
 ```
