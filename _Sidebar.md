@@ -2,6 +2,7 @@
 
 - [[smudgeplot hetmers]]
 - [[smudgeplot all]]
+- [[smudgeplot extract]]
 
 **Tutorials**
 
