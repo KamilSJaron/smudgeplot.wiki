@@ -1,6 +1,6 @@
 **Smudgeplot components**
 
-- [[smudgeplot hetkmers]]
+- [[smudgeplot hetmers]]
 - [[smudgeplot all]]
 
 **Tutorials**
