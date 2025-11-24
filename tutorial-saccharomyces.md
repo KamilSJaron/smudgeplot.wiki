@@ -1,5 +1,6 @@
-This tutorial is for v0.4.0.
+This tutorial is for v0.5.1.
 
+ - [version v0.4.0](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.4.0) - [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/tutorial-saccharomyces/4ec7ec3edd9820663747b62a132a0675b449b12b)
  - [version v0.2.4](https://github.com/KamilSJaron/smudgeplot/releases/tag/v0.2.4) - 
 [the corresponding version of this page](https://github.com/KamilSJaron/smudgeplot/wiki/tutorial-saccharomyces/985226cf73d679b58824f12684c91472efe75282)
 
@@ -10,7 +11,7 @@ The default smudgeplot was misleading. There was a smudge on an unexpected place
 
 ### Intro to the funky yeast
 
-There is [an open issue](https://github.com/KamilSJaron/smudgeplot/issues/31#issuecomment-625979647) asking about a strange smudgeplot of supposedly tetraploid saccharomyces [[Knaus et al 2018]](https://www.frontiersin.org/articles/10.3389/fgene.2018.00123/full).
+There is [an issue](https://github.com/KamilSJaron/smudgeplot/issues/31#issuecomment-625979647) asking about a strange smudgeplot of supposedly tetraploid saccharomyces [[Knaus et al 2018]](https://www.frontiersin.org/articles/10.3389/fgene.2018.00123/full).
 
 ![strange_smudgeplot](https://user-images.githubusercontent.com/5849554/81441461-ad453480-9126-11ea-8b27-bc1bd70b9069.png)
 
@@ -42,24 +43,24 @@ genomescope.R -i kmer_k21.hist -k 21 -p 2 -o . -n Scer_genomescope
 Alright. We see three peaks, ~15x, ~30x and ~60x. So the only question is if the smallest peak the 1n of the genome? I also expect that choosing L = 15 and high U (3000) would generate a smudgeplot similar to the one posted
 
 ```
-smudgeplot.py hetmers -L 15 -t 4 -o kmerpairs_L15 --verbose kmer_db
-smudgeplot.py all -o saccharomyces_L15 -t "yeast" kmerpairs_L15_text.smu
+smudgeplot hetmers -L 15 -t 4 -o kmerpairs_L15 --verbose kmer_db
+smudgeplot all -o saccharomyces_L15 -t "yeast" kmerpairs_L15_text.smu
 ```
 
 and indeed, it is somewhat similar. However, the updated version of smudgeplot actually deal much better with low-coverage datasets and even with the same settings the 1n coverage inference and the tetraploid structure of the genome is apparent. 
 
-<img width="816" alt="Screenshot 2025-01-10 at 23 10 01" src="https://github.com/user-attachments/assets/47a611d1-aea0-474d-a63d-e153c985b1ce" />
+<img width="2000" height="2000" alt="saccharomyces_L15_smudgeplot" src="https://github.com/user-attachments/assets/5b0878c8-4e78-4c55-974e-6eeb6a1ca0b0" />
 
 How is that apparent? Well, only a tetraploid genome would predominantly feature tetraploid smudges (AAAB and AABB) while lacking any others. Nevertheless, if we chose lower L, we will likely see a much nicer plot as the smudges will be further from the coverage filter, say L = 5.
 
 ```
-smudgeplot.py hetmers -L 5 -t 4 -o kmerpairs_L5 --verbose kmer_db
-smudgeplot.py all -o saccharomyces_L5 -t "yeast" kmerpairs_L5_text.smu
+smudgeplot hetmers -L 5 -t 4 -o kmerpairs_L5 --verbose kmer_db
+smudgeplot all -o saccharomyces_L5 -t "yeast" kmerpairs_L5_text.smu
 ```
 
 And indeed we qualitatively see the same picture, but it looks cleaner
 
-<img width="811" alt="Screenshot 2025-01-10 at 23 11 55" src="https://github.com/user-attachments/assets/75b9cee1-71d6-4397-ab1e-341305b71365" />
+<img width="2000" height="2000" alt="saccharomyces_L5_smudgeplot" src="https://github.com/user-attachments/assets/4a419173-c5fd-4a1b-9187-660761fd3df8" />
 
 Now that we know we have a tetraploid and that we also have a good idea about the 1n coverage (around 16x), we can fit the genomescope model with the appropriate ploidy and coverage prior
 
