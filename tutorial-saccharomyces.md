@@ -38,7 +38,7 @@ Histex -G kmer_db > kmer_k21.hist
 genomescope.R -i kmer_k21.hist -k 21 -p 2 -o . -n Scer_genomescope
 ```
 
-![strange_genomescope](https://user-images.githubusercontent.com/8181573/82441921-a0193580-9a96-11ea-8719-a891a35ac230.png)
+<img width="600" height="600" alt="strange_genomescope" src="https://user-images.githubusercontent.com/8181573/82441921-a0193580-9a96-11ea-8719-a891a35ac230.png" />
 
 Alright. We see three peaks, ~15x, ~30x and ~60x. So the only question is if the smallest peak the 1n of the genome? I also expect that choosing L = 15 and high U (3000) would generate a smudgeplot similar to the one posted
 
@@ -49,7 +49,7 @@ smudgeplot all -o saccharomyces_L15 -t "yeast" kmerpairs_L15_text.smu
 
 and indeed, it is somewhat similar. However, the updated version of smudgeplot actually deal much better with low-coverage datasets and even with the same settings the 1n coverage inference and the tetraploid structure of the genome is apparent. 
 
-<img width="2000" height="2000" alt="saccharomyces_L15_smudgeplot" src="https://github.com/user-attachments/assets/5b0878c8-4e78-4c55-974e-6eeb6a1ca0b0" />
+<img width="600" height="600" alt="saccharomyces_L15_smudgeplot" src="https://github.com/user-attachments/assets/5b0878c8-4e78-4c55-974e-6eeb6a1ca0b0" />
 
 How is that apparent? Well, only a tetraploid genome would predominantly feature tetraploid smudges (AAAB and AABB) while lacking any others. Nevertheless, if we chose lower L, we will likely see a much nicer plot as the smudges will be further from the coverage filter, say L = 5.
 
@@ -60,7 +60,7 @@ smudgeplot all -o saccharomyces_L5 -t "yeast" kmerpairs_L5_text.smu
 
 And indeed we qualitatively see the same picture, but it looks cleaner
 
-<img width="2000" height="2000" alt="saccharomyces_L5_smudgeplot" src="https://github.com/user-attachments/assets/4a419173-c5fd-4a1b-9187-660761fd3df8" />
+<img width="600" height="600" alt="saccharomyces_L5_smudgeplot" src="https://github.com/user-attachments/assets/4a419173-c5fd-4a1b-9187-660761fd3df8" />
 
 Now that we know we have a tetraploid and that we also have a good idea about the 1n coverage (around 16x), we can fit the genomescope model with the appropriate ploidy and coverage prior
 
@@ -68,6 +68,6 @@ Now that we know we have a tetraploid and that we also have a good idea about th
 genomescope.R -i kmer_k21.hist -k 21 -p 4 -o . -l 16 -n Scer_genomescope_p4
 ```
 
-![strange_genomescope2](https://user-images.githubusercontent.com/8181573/82442622-ee7b0400-9a97-11ea-8a22-c1990e7348ce.png)
+<img width="600" height="600" alt="strange_genomescope2" src="https://user-images.githubusercontent.com/8181573/82442622-ee7b0400-9a97-11ea-8a22-c1990e7348ce.png" />
 
 And Voilà, the genome size is approximately right (14Mbp vs expected 12Mbp) and the spacing of the individual peaks seems to be exactly matching the tetraploid model. GenomeScope and Smudgeplot converged on similar 1n coverages and both look very sane in the context of expected biology. Genome profiling well done.
